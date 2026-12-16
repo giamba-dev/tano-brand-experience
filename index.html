@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tano · Brand experience prototype</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="description" content="A clickable prototype of what a brand sees in Tano: goals, initiatives, tasks, calendar, forecast, reports, content and brand. Every name and number is a sample." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #fbf9f5; --card: #ffffff; --ink: #0e0d0c; --ink-2: #34332e; --ink-3: #5b574b;
+    --line: rgba(14, 13, 12, 0.11); --soft: rgba(14, 13, 12, 0.05);
+    --none: #b03345; --part: #8a6100; --staff: #6a4fd0; --you: #a8430a; --good: #4e7c13;
+    --grad: linear-gradient(90deg, #46b7d1, #cc6add, #fb751f);
+    --display: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'DM Mono', ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --paper: #141311; --card: #1d1b18; --ink: #f4f1ea; --ink-2: #d6d2ca; --ink-3: #a8a398;
+      --line: rgba(255, 255, 255, 0.13); --soft: rgba(255, 255, 255, 0.06);
+      --none: #f08a98; --part: #e3b341; --staff: #b3a1ff; --you: #ff9a57; --good: #a5d86a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--display); font-size: 14px; line-height: 1.5; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  p { margin: 0; color: var(--ink-2); }
+  a { color: inherit; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--staff); outline-offset: 2px; }
+  table { width: 100%; min-width: 660px; border-collapse: collapse; }
+  th, td { padding: 11px 14px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+  thead th { border-top: 0; background: var(--soft); font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  td { color: var(--ink); font-size: 13px; }
+  .wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+
+  .proto { padding: 6px 16px; background: var(--soft); font-size: 12px; color: var(--ink-3); text-align: center; }
+  .m-top { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding: 10px 22px; background: var(--card); border-bottom: 1px solid var(--line); }
+  .m-logo { display: inline-flex; align-items: center; gap: 6px; font-size: 18px; font-weight: 600; letter-spacing: -0.05em; text-decoration: none; }
+  .m-logo i { width: 11px; height: 11px; border-radius: 50%; background: var(--grad); }
+  .m-nav { display: flex; flex-wrap: wrap; gap: 2px; flex: 1 1 auto; }
+  .m-nav a { padding: 6px 12px; border-radius: 999px; color: var(--ink-2); text-decoration: none; }
+  .m-nav a:hover { background: var(--soft); }
+  .m-nav a[aria-current='page'] { background: var(--ink); color: var(--paper); font-weight: 500; }
+  .m-nav .dim { padding: 6px 12px; color: var(--ink-3); opacity: 0.7; }
+  .m-nav .badge { display: inline-block; min-width: 18px; margin-left: 4px; padding: 0 5px; border-radius: 999px; background: var(--you); color: #fff; font-size: 11px; font-weight: 600; text-align: center; }
+  .m-who { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--ink-3); }
+
+  .page { max-width: 1120px; margin: 0 auto; padding: 28px 22px 96px; display: flex; flex-direction: column; gap: 14px; }
+  .page[hidden] { display: none; }
+  .m-head { display: flex; flex-direction: column; gap: 4px; }
+  .m-h { font-size: 28px; font-weight: 600; line-height: 1.15; letter-spacing: -0.035em; }
+  .m-sub { font-size: 15px; }
+  .m-row { display: flex; flex-wrap: wrap; gap: 14px; }
+  .m-row > * { flex: 1 1 220px; min-width: 0; }
+  .m-row-wide > * { flex-basis: min(100%, 400px); }
+  .m-row > .m-full { flex-basis: 100%; }
+  .m-col { display: flex; flex-direction: column; gap: 14px; }
+  .m-card { display: flex; flex-direction: column; gap: 10px; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  .m-card[data-empty] { border-style: dashed; }
+  .m-card.clickable { cursor: pointer; transition: border-color 0.15s; }
+  .m-card.clickable:hover { border-color: var(--ink-3); }
+  .m-quiet { background: var(--soft); border-color: transparent; }
+  .m-ask-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; }
+  .m-grow { flex: 1 1 220px; min-width: 0; }
+  .m-btns, .m-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .m-pick { max-width: 100%; padding: 3px 26px 3px 10px; border: 1px solid var(--line); border-radius: 999px; appearance: none; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23888' stroke-width='1.5'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 10px center; color: var(--ink-2); font-size: 12px; cursor: pointer; }
+  .m-pick:hover { border-color: var(--ink-3); }
+  .m-search { flex: 0 1 300px; min-width: 0; min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 13px; }
+  .m-search:hover { border-color: var(--ink-3); }
+  .m-pick option { background: var(--card); color: var(--ink); }
+  .m-title { font-size: 15px; font-weight: 600; }
+  .m-own { flex: 0 0 132px; justify-content: center; }
+  .m-state { flex: 0 0 64px; justify-content: center; }
+  .m-nowrap .m-grow { flex-basis: 90px; }
+  .m-label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  .m-big { font-size: 28px; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .m-small { font-size: 12px; color: var(--ink-3); }
+  .m-block { display: block; }
+  .m-for { display: block; margin-top: 6px; }
+  .m-btn { display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; }
+  .m-btn:hover { opacity: 0.86; }
+  .m-btn:disabled { opacity: 0.4; cursor: default; }
+  .m-btn[data-quiet] { border-color: transparent; background: var(--soft); color: var(--ink); }
+  .m-btn[data-line] { border-color: var(--line); background: transparent; color: var(--ink); }
+  .m-btn[data-line]:hover { border-color: var(--ink-3); opacity: 1; }
+  .link { padding: 0; border: 0; background: none; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  button.m-tag { border: 0; cursor: pointer; }
+  .m-tag { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; background: var(--soft); font-size: 12px; font-weight: 500; white-space: nowrap; }
+  .m-tag[data-good] { color: var(--good); }
+  .m-tag[data-warn] { color: var(--part); }
+  .m-tag[data-bad] { color: var(--none); }
+  .m-tag[data-you] { color: var(--you); }
+  .m-tag[data-tano] { color: var(--staff); }
+  .m-tag[data-on] { background: var(--ink); color: var(--paper); }
+  .m-tag[data-off] { background: transparent; border: 1px solid var(--line); color: var(--ink-2); font-weight: 400; }
+  button.m-tag[data-off]:hover { border-color: var(--ink-3); }
+  .m-bar { height: 8px; border-radius: 4px; background: var(--soft); overflow: hidden; }
+  .m-bar i { display: block; height: 100%; border-radius: 4px; background: var(--ink); transition: width 0.4s; }
+  .m-bar[data-grad] i { background: var(--grad); }
+  .m-list { display: flex; flex-direction: column; }
+  .m-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 9px 0; border-top: 1px solid var(--line); }
+  .m-item:first-child { padding-top: 0; border-top: 0; }
+  .m-item:last-child { padding-bottom: 0; }
+  .m-tight .m-item { padding: 5px 0; }
+  [id^='card-'] { scroll-margin: 84px 0 24px; }
+  .m-side { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; }
+  @media (max-width: 860px) { .m-side { grid-template-columns: minmax(0, 1fr); } }
+  .m-mini .m-search { flex: none; width: 100%; }
+  .m-item.clickable { cursor: pointer; }
+  .m-item.clickable:hover .m-grow { text-decoration: underline; text-underline-offset: 3px; }
+  .m-num { flex: 0 0 48px; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .m-r { text-align: right; font-variant-numeric: tabular-nums; }
+  .agreed { min-width: 0; font-variant-numeric: tabular-nums; }
+  .agreed th, .agreed td { padding: 8px 12px 8px 0; font-size: 14px; vertical-align: middle; white-space: nowrap; }
+  .agreed thead th { background: none; color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+  .agreed thead th span { font-size: 12px; font-weight: 400; color: var(--ink-3); }
+  .agreed thead td { border-top: 0; }
+  .agreed tbody th { font-weight: 400; }
+  .agreed td:last-child { padding-right: 0; text-align: right; }
+  .m-split { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; }
+  .m-legend { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .m-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .m-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+  .m-post { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .m-tile { display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 4 / 5; padding: 10px; border-radius: 12px; color: #25231e; font-size: 12px; }
+  .m-format { align-self: flex-start; padding: 1px 7px; border-radius: 6px; background: rgba(255, 255, 255, 0.85); font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .m-under { display: flex; flex-direction: column; gap: 14px; margin-left: 6px; padding-left: 16px; border-left: 2px solid var(--line); }
+  .m-circle { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 24px; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line); font-size: 12px; font-weight: 600; color: var(--ink-3); }
+  .m-circle[data-done] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .m-circle[data-next] { border-color: var(--you); color: var(--you); }
+
+  .month-wrap { overflow-x: auto; }
+  .month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; min-width: 780px; }
+  .dow { font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  .day { display: flex; flex-direction: column; gap: 6px; min-height: 110px; padding: 7px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+  .day:hover { border-color: var(--ink-3); }
+  .day[data-today] { border: 2px solid var(--ink); }
+  .day[data-out] { opacity: 0.6; }
+  .dn { align-self: flex-start; padding: 0; border: 0; background: none; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; }
+  .ev { display: block; font-size: 12px; line-height: 1.35; color: var(--ink-3); overflow-wrap: anywhere; }
+  .ev.todo, .ev.key, .ev.goal { padding: 3px 6px; border-radius: 6px; color: var(--ink); }
+  .ev.todo { background: color-mix(in srgb, var(--you) 16%, transparent); font-weight: 600; }
+  .ev.key { border: 1px solid var(--ink-3); font-weight: 600; }
+  .ev.goal { background: var(--soft); }
+
+  .week { padding: 0 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  .wday { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 6px 20px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .wday:first-child { border-top: 0; }
+  .wday[data-today] { margin: 0 -16px; padding: 14px 16px; background: var(--soft); }
+  .wday h3 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.4; }
+  .wday[data-past] h3 { color: var(--ink-3); font-weight: 500; }
+  .wday h3 .m-small { font-weight: 400; }
+  .wlist { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .wlist li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; font-size: 14px; color: var(--ink-2); }
+  .wlist li.todo { padding: 12px 14px; border-radius: 10px; background: color-mix(in srgb, var(--you) 9%, transparent); color: var(--ink); }
+  .wlist li.todo .link { font-size: 15px; font-weight: 600; text-align: left; text-decoration: none; }
+  .wlist li.todo .link:hover { text-decoration: underline; }
+  .wlist li.key .m-grow, .wlist li.goal .m-grow { color: var(--ink); font-weight: 600; }
+  .when { flex: 0 0 120px; }
+
+  .say { align-self: flex-start; max-width: 92%; padding: 10px 14px; border-radius: 14px; background: var(--soft); font-size: 14px; }
+  .say b { display: block; font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  .say.me { align-self: flex-end; background: var(--ink); color: var(--paper); }
+  .say.me b { color: inherit; opacity: 0.7; }
+  .thread { display: flex; flex-direction: column; gap: 8px; }
+
+  dialog { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); color: var(--ink); box-shadow: 0 30px 60px -30px rgba(14, 13, 12, 0.5); }
+  dialog::backdrop { background: rgba(14, 13, 12, 0.35); }
+  .dlg-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; background: var(--card); border-bottom: 1px solid var(--line); }
+  .dlg-head b { font-size: 17px; letter-spacing: -0.02em; }
+  .dlg-x { width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--soft); cursor: pointer; }
+  .dlg-body { display: flex; flex-direction: column; gap: 14px; padding: 20px; }
+  .dlg-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--line); background: var(--card); }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field > span:first-child { font-size: 13px; font-weight: 600; }
+  .field input, .field select, .field textarea { width: 100%; min-height: 40px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  .field textarea { min-height: 80px; resize: vertical; }
+  .drop { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 20px 16px; border: 1.5px dashed var(--line); border-radius: 12px; text-align: center; cursor: pointer; }
+  .drop:hover, .drop[data-over] { border-color: var(--ink-3); background: var(--soft); }
+  .drop input { position: absolute; opacity: 0; pointer-events: none; }
+  .drop:has(input:focus-visible) { outline: 2px solid var(--staff); outline-offset: 2px; }
+  .clip { min-width: 0; max-width: 240px; overflow: hidden; text-overflow: ellipsis; }
+  .fit { flex: 0 0 200px; min-width: 0; text-align: right; }
+  .fit .m-tag { max-width: 100%; }
+  .face { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 36px; height: 36px; border-radius: 50%; color: #25231e; font-weight: 600; }
+  .field[hidden] { display: none; }
+  .made { display: -webkit-box; max-width: 280px; margin-top: 4px; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .picks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 0; border: 0; }
+  .picks legend { margin-bottom: 6px; padding: 0; font-size: 13px; font-weight: 600; }
+  .pick { position: relative; display: flex; flex-direction: column; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); cursor: pointer; }
+  .pick input { position: absolute; opacity: 0; pointer-events: none; }
+  .pick:hover { border-color: var(--ink-3); }
+  .pick:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .pick:has(input:focus-visible) { outline: 2px solid var(--staff); outline-offset: 2px; }
+  .num { display: flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  .num:focus-within { outline: 2px solid var(--staff); outline-offset: 2px; }
+  .num i { font-style: normal; color: var(--ink-3); }
+  .num input, .field .num input { flex: 1 1 auto; width: 100%; min-width: 0; min-height: 0; padding: 0; border: 0; outline: 0; background: none; font-variant-numeric: tabular-nums; }
+  .num:has(input:invalid) { border-color: var(--none); }
+  .more summary { cursor: pointer; font-weight: 600; }
+  .more summary .m-small { font-weight: 400; }
+  .more .m-col { margin-top: 12px; }
+  .m-nowrap-text { white-space: nowrap; }
+  .aim { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .m-ask-row + .aim { margin-top: 6px; }
+  .aim label { display: flex; align-items: flex-start; gap: 10px; flex: 1 1 auto; min-width: 0; cursor: pointer; }
+  .aim label input { margin-top: 4px; accent-color: var(--ink); }
+  .aim > .m-small { flex: none; }
+  .aim .num { flex: 0 0 118px; min-height: 34px; padding: 0 10px; }
+  .aim[data-off] { opacity: 0.55; }
+  .chk { position: relative; cursor: pointer; }
+  .chk input { position: absolute; opacity: 0; pointer-events: none; }
+  .chk:has(input:checked) { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .chk:has(input:focus-visible) { outline: 2px solid var(--staff); outline-offset: 2px; }
+
+  .toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 14px; background: var(--ink); color: var(--paper); font-size: 14px; box-shadow: 0 20px 40px -20px rgba(14, 13, 12, 0.6); transform: translate(-50%, 140%); visibility: hidden; transition: transform 0.25s, visibility 0.25s; }
+  .toast[data-show] { transform: translate(-50%, 0); visibility: visible; }
+
+  @media (max-width: 560px) {
+    .page { padding: 20px 14px 80px; }
+    .m-top { padding: 10px 14px; }
+    .m-h { font-size: 24px; }
+    .wday { grid-template-columns: minmax(0, 1fr); }
+    .when { flex-basis: 100%; }
+    .aim .num { flex-basis: 96px; }
+    .m-search { flex-basis: 100%; }
+    .fit { flex-basis: 100%; text-align: left; }
+    .agreed th, .agreed td { padding-right: 8px; white-space: normal; }
+    .agreed td .m-small { display: block; }
+  }
+</style>
+</head>
+<body>
+<div class="proto">Prototype · Juniper Skin is a sample brand · every name and number is a sample · nothing is saved</div>
+<header class="m-top">
+  <a class="m-logo" href="#home" aria-label="Tano home"><i></i>tano</a>
+  <nav class="m-nav" id="nav" aria-label="Main"></nav>
+  <span class="m-who"><span>Juniper Skin · Priya</span><button type="button" class="m-btn" data-line data-act="toggleOnboarding" id="who-btn">New brand view</button></span>
+</header>
+
+<main>
+  <section class="page" id="page-home" aria-labelledby="h-home"></section>
+  <section class="page" id="page-tasks" aria-labelledby="h-tasks" hidden></section>
+  <section class="page" id="page-initiatives" aria-labelledby="h-initiatives" hidden></section>
+  <section class="page" id="page-calendar" aria-labelledby="h-calendar" hidden></section>
+  <section class="page" id="page-forecast" aria-labelledby="h-forecast" hidden></section>
+  <section class="page" id="page-reports" aria-labelledby="h-reports" hidden></section>
+  <section class="page" id="page-content" aria-labelledby="h-content" hidden></section>
+  <section class="page" id="page-brand" aria-labelledby="h-brand" hidden></section>
+  <section class="page" id="page-onboarding" aria-labelledby="h-onboarding" hidden></section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <form id="dlg-form" method="dialog">
+    <div class="dlg-head"><b id="dlg-title"></b><button type="button" class="dlg-x" data-act="closeDialog" aria-label="Close">✕</button></div>
+    <div class="dlg-body" id="dlg-body"></div>
+    <div class="dlg-foot" id="dlg-foot"></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const TODAY = '09/12';
+const TODAY_KEY = '2026-12-09';
+const PAGES = ['home', 'tasks', 'initiatives', 'calendar', 'forecast', 'reports', 'content', 'brand'];
+const PAGE_NAMES = { home: 'Home', tasks: 'Tasks', initiatives: 'Initiatives', calendar: 'Calendar', forecast: 'Forecast', reports: 'Reports', content: 'Content', brand: 'Brand' };
+
+const S = {
+  goals: [
+    { id: 'g1', n: 1, short: 'revenue', title: '£100,000 revenue in December', progress: 27, plan: { text: '92% of the plan · Behind', tone: 'warn' }, soFar: '£27,300 so far · 27% · 22 days left',
+      daily: { value: '£7,100', text: 'Behind', tone: 'warn' }, note: 'Goal 1 is at 92% of the plan by today, because the daily work is behind the plan. The plan is the forecast for goal 1.' },
+    { id: 'g2', n: 2, short: 'active creators', title: '300 active creators by 31 March', progress: 71, plan: { text: '105% of the plan · Ahead', tone: 'good' }, soFar: '214 so far · 71% · 112 days left',
+      daily: { value: '19 new', text: 'Close', tone: '' }, note: '42 new creators in December, of 40 planned by today. 23 of them come from the initiatives of goal 1.' },
+  ],
+  initiatives: [
+    { id: 'xmas', goal: 'g1', name: 'Christmas gift set', dates: '1 Dec to 31 Dec · day 9 of 31', status: 'running', target: 'Sell 600 gift sets through creators', creators: 'Instagram and TikTok, 5,000 to 150,000 followers', adds: '£12,900 of the £27,300 so far',
+      progress: 36, progressText: '214 of 600 gift sets sold · result ready on 2 Jan', plan: '<b>16</b> new creators <span class="m-small">of 12</span> · <b>36</b> posts <span class="m-small">of 34</span> · <b>£12,900</b> revenue <span class="m-small">of £12,400</span>',
+      onPlan: { text: '108% · Ahead', tone: 'good' }, home: { value: '£12,900', text: 'Ahead', tone: 'good' } },
+    { id: 'hydra', goal: 'g1', name: 'Hydra Serum on TikTok', dates: '4 Nov to 15 Dec · 6 days left', status: 'running', target: '300 serum orders from TikTok creators', creators: 'Only TikTok, 10,000 to 300,000 followers', adds: '£7,300 of the £27,300 so far',
+      progress: 84, progressText: '251 of 300 orders · result ready on 17 Dec', plan: '<b>7</b> new creators <span class="m-small">of 8</span> · <b>25</b> posts <span class="m-small">of 28</span> · <b>£7,300</b> revenue <span class="m-small">of £8,100</span>',
+      onPlan: { text: '90% · Close', tone: '' }, home: { value: '£7,300', text: 'Close', tone: '' } },
+    { id: 'jan', goal: 'g2', name: 'January reset', dates: '2 Jan to 31 Jan · starts in 24 days', status: 'yes', target: '80 new creators who post a simple routine', creators: '5,000 to 50,000 followers, routine videos', adds: '80 of the 86 creators that the goal still needs',
+      progress: null, progressText: 'Not started · result ready on 2 Feb', plan: null, onPlan: null, home: null },
+    { id: 'bf', goal: 'past', name: 'Black Friday bundle', dates: '20 Nov to 30 Nov', status: 'finished', result: '1,040 bundles sold of 900 · 116% · Reached' },
+    { id: 'autumn', goal: 'past', name: 'Autumn routine on Instagram', dates: '1 Oct to 30 Nov', status: 'finished', result: '£31,400 revenue of £30,000 · 105% · Reached' },
+    { id: 'uk', goal: 'past', name: 'New creators in the North of England', dates: '1 Oct to 15 Nov', status: 'finished', result: '38 new creators of 50 · 76% · Not reached' },
+    { id: 'reviews', goal: 'past', name: 'Honest reviews on YouTube', dates: '1 Sep to 31 Oct', status: 'finished', result: '22 reviews of 20 · 110% · Reached' },
+  ],
+  tasks: [
+    { id: 'r0', owner: 'you', title: 'Pay @maya.skinnotes £200 for a post?', detail: 'Tano asks: @maya.skinnotes wants a £200 fee for a post. It comes from your paid content limit.', goal: 'g1', init: 'Christmas gift set', source: 'From the app', due: 'Due 10/12', action: 'Yes, pay £200', doneTitle: 'Pay @maya.skinnotes £200 for a post', talkTitle: 'Call about the £200 for @maya.skinnotes', todo: 'To do: answer the £200 fee of @maya.skinnotes', doneText: 'You agreed on 09/12. It comes from your paid content limit.', doneToast: 'Agreed. Tano tells @maya.skinnotes today.',
+      comments: [{ who: 'Tano', when: '09/12', text: '@maya.skinnotes wants a £200 fee for a post. Do you agree?' }] },
+    { id: 'r1', owner: 'you', title: 'Add more gift codes', detail: 'Tano asks: 12 codes are left. That is enough for about 4 days.', goal: 'g1', init: 'Christmas gift set', source: 'From the app', due: 'Due 12/12', action: 'Add codes', todo: 'To do: add more gift codes', doneText: 'You added 200 gift codes on 09/12.',
+      comments: [{ who: 'Tano', when: '09/12', text: '12 gift codes are left. That is enough for about 4 days. Please add 200 more.' }] },
+    { id: 'r2', owner: 'you', title: 'Send the product list for January', detail: 'Tano asked in the call of 02/12.', goal: 'g2', init: 'January reset', source: 'From a call', due: 'Due 11/12', action: 'Send the list', todo: 'To do: send the product list for January', doneText: 'You sent the product list on 09/12.',
+      comments: [{ who: 'Tano', when: '02/12', text: 'Please send the product list for January before 11/12. We need it for the January reset.' }] },
+    { id: 'r3', owner: 'tano', title: 'Pause the gifts until 27 December', detail: 'You asked by email on 08/12. Tano answered: "We pause on 15/12 and start again on 27/12."', goal: 'all', init: 'Daily work', source: 'From email', due: 'Ready on 15/12',
+      comments: [{ who: 'Priya', when: '08/12', text: 'Can we pause the gifts over Christmas? The warehouse closes.' }, { who: 'Tano', when: '08/12', text: 'Yes. We pause on 15/12 and start again on 27/12.' }] },
+    { id: 'r4', owner: 'tano', title: 'Find why creators stop after the first gift', detail: 'You asked in Slack on 04/12. No answer from Tano yet.', goal: 'g2', init: 'No initiative', source: 'From Slack', due: 'Answer by 12/12',
+      comments: [{ who: 'Priya', when: '04/12', text: 'Why do so many creators stop after the first gift?' }] },
+    { id: 'r5', owner: 'change', title: 'Tano paused the invitations in Ireland', detail: 'On 05/12. Reason: gift stock is low. Only to read.', goal: 'all', init: 'Daily work', source: '', due: '',
+      comments: [{ who: 'Tano', when: '05/12', text: 'We paused the invitations in Ireland, because the gift stock is low. We start again when new stock comes in.' }] },
+    { id: 'd1', owner: 'done', title: 'Send the Christmas gift set to 40 creators', detail: 'Tano sent the last gift on 03/12.', goal: 'g1', init: 'Christmas gift set', source: 'From email', due: 'Done on 03/12', comments: [] },
+    { id: 'd2', owner: 'done', title: 'Add Ireland to the countries', detail: 'Tano added Ireland on 28/11.', goal: 'all', init: 'Daily work', source: 'From Slack', due: 'Done on 28/11', comments: [] },
+    { id: 'd3', owner: 'done', title: 'Change the commission to 15%', detail: 'Tano changed it on 24/11.', goal: 'all', init: 'Daily work', source: 'From a call', due: 'Done on 24/11', comments: [] },
+    { id: 'd4', owner: 'done', title: 'Start Hydra Serum on TikTok', detail: 'You approved it on 04/11.', goal: 'g1', init: 'Hydra Serum on TikTok', source: 'From the app', due: 'Done on 04/11', comments: [] },
+  ],
+  g2Confirmed: false,
+  limits: [
+    { key: 'commission', name: 'Commission', value: '15% of each order' },
+    { key: 'paid', name: 'Paid content', value: '£2,500 a month' },
+    { key: 'rights', name: 'Usage rights', value: '£1,500 a month' },
+    { key: 'gifts', name: 'Gifts', value: '150 a month' },
+  ],
+  taskFilter: { owner: 'open', goal: 'any' },
+  initFilter: 'open',
+  cal: { view: 'week', week: 1 },
+  // Each event is [kind, text]. Kinds: todo (the brand must act), key (a date of the brand), tano (work by Tano), goal (a goal or an initiative starts or ends).
+  events: {
+    '2026-12-01': [['goal', 'Christmas gift set starts']],
+    '2026-12-03': [['tano', 'Tano sent the story "Christmas showcase"']],
+    '2026-12-04': [['tano', 'Tano got your question: why do creators stop after the first gift?']],
+    '2026-12-05': [['tano', 'Tano paused the invitations in Ireland, because the gift stock is low']],
+    '2026-12-07': [['key', 'Gift guide launch'], ['tano', 'Tano started to send the gifts for the gift guide'], ['tano', 'Tano sent your weekly report']],
+    '2026-12-08': [['tano', 'Tano sent 6 gifts to creators']],
+    '2026-12-09': [['tano', 'Tano sends 5 gifts to creators']],
+    '2026-12-10': [['todo', 'To do: answer the £200 fee of @maya.skinnotes'], ['tano', 'Tano reminds the creators who did not post yet']],
+    '2026-12-11': [['todo', 'To do: send the product list for January']],
+    '2026-12-12': [['todo', 'To do: add more gift codes'], ['tano', 'Tano answers your question: why do creators stop after the first gift?']],
+    '2026-12-14': [['tano', 'Tano starts the sales bonus'], ['tano', 'Tano sends your weekly report']],
+    '2026-12-15': [['goal', 'Hydra Serum on TikTok ends'], ['tano', 'Tano pauses the gifts until 27 December, as you asked']],
+    '2026-12-17': [['tano', 'Tano shows you the result of Hydra Serum on TikTok']],
+    '2026-12-19': [['key', 'Last order date for Christmas']],
+    '2026-12-21': [['tano', 'Tano sends your weekly report']],
+    '2026-12-25': [['key', 'Christmas Day: the office is closed']],
+    '2026-12-27': [['tano', 'Tano starts to send gifts again']],
+    '2026-12-28': [['tano', 'Tano sends your weekly report']],
+    '2026-12-31': [['goal', 'Christmas gift set ends'], ['goal', 'Goal 1 ends: £100,000 revenue']],
+    '2027-01-01': [['tano', 'Tano sends your monthly report']],
+    '2027-01-02': [['goal', 'January reset starts, if you say yes']],
+    '2027-03-31': [['goal', 'Goal 2 ends: 300 active creators']],
+  },
+  recurring: [
+    { id: 'rr1', name: 'Weekly report', by: 'Priya', from: 'skill', skill: 'weekly', prompt: '', freq: 'week', day: 'Monday', time: '09:00', where: ['Email', 'Slack'], to: 'Priya, Tom, Anna · #juniper-tano', on: true },
+    { id: 'rr2', name: 'Monthly report for the management', by: 'your Tano team', from: 'prompt', skill: 'weekly', prompt: 'Write one page about the month for our management. Show the revenue, the orders and how far each goal is. End with a note from the Tano team.', freq: 'month', day: 'Day 1', time: '09:00', where: ['Email'], to: 'Priya, Dan', on: true },
+  ],
+  contentFilter: 'sales',
+  contentSearch: '',
+  posts: [
+    { id: 'p1', who: '@maya.skinnotes', format: 'Reel', text: 'Morning routine at the sink', color: '#ead3c8', views: '212k', sales: 4920, fix: '', rights: 'Ad rights end 18 Dec', soon: true, state: '' },
+    { id: 'p2', who: '@jodiebareface', format: 'TikTok', text: 'Serum before and after', color: '#cfddd3', views: '488k', sales: 3610, fix: '', rights: '', soon: false, state: '' },
+    { id: 'p3', who: '@amaraglows', format: 'Reel', text: 'Shelfie with the routine kit', color: '#dcd6eb', views: '64k', sales: 2180, fix: 'old discount code', rights: 'Ad rights to 2 Feb', soon: false, state: '' },
+    { id: 'p4', who: '@lucyinthemorning', format: 'TikTok', text: 'Get ready with me, no filter', color: '#ede0be', views: '131k', sales: 1870, fix: '', rights: '', soon: false, state: '' },
+    { id: 'p5', who: '@rosie.routine', format: 'Reel', text: 'Three steps before bed', color: '#d6e3ea', views: '45k', sales: 1240, fix: '', rights: 'Ad rights end 22 Dec', soon: true, state: '' },
+    { id: 'p6', who: '@tara.minimal', format: 'TikTok', text: 'Unboxing the gift set', color: '#f0d9d9', views: '98k', sales: 960, fix: 'no #ad label', rights: '', soon: false, state: '' },
+    { id: 'p7', who: '@nadia.nofilter', format: 'Story', text: 'Ten seconds, one serum', color: '#e4e9cf', views: '22k', sales: 410, fix: '', rights: '', soon: false, state: '' },
+    { id: 'p8', who: '@skinbyhana', format: 'YouTube', text: 'Winter skin, an honest review', color: '#e6dccd', views: '61k', sales: 380, fix: '', rights: 'Ad rights to 30 Apr', soon: false, state: '' },
+  ],
+  docs: ['Juniper brand book 2027.pdf', 'Q1 campaign deck.pptx'],
+  extracting: '',
+  personas: [],
+  personaSearch: '',
+  found: [],
+  named: [
+    { id: 'maya.skinnotes', who: '@maya.skinnotes', platform: 'Instagram', followers: 96000, country: 'United Kingdom' },
+    { id: 'jodiebareface', who: '@jodiebareface', platform: 'TikTok', followers: 128000, country: 'United Kingdom' },
+    { id: 'amaraglows', who: '@amaraglows', platform: 'Instagram', followers: 37000, country: 'United Kingdom' },
+    { id: 'lucyinthemorning', who: '@lucyinthemorning', platform: 'TikTok', followers: 71000, country: 'United Kingdom' },
+    { id: 'rosie.routine', who: '@rosie.routine', platform: 'Instagram', followers: 24000, country: 'Ireland' },
+    { id: 'tara.minimal', who: '@tara.minimal', platform: 'TikTok', followers: 52000, country: 'Ireland' },
+    { id: 'nadia.nofilter', who: '@nadia.nofilter', platform: 'Instagram', followers: 11000, country: 'United Kingdom' },
+    { id: 'skinbyhana', who: '@skinbyhana', platform: 'YouTube', followers: 45000, country: 'United Kingdom' },
+  ],
+  namedSearch: '',
+  onboarding: false,
+  launched: false,
+  nextId: 100,
+};
+
+const $ = selector => document.querySelector(selector);
+const esc = value => String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+const tag = (text, tone) => `<span class="m-tag"${tone ? ` data-${tone}` : ''}>${text}</span>`;
+const offTag = text => `<span class="m-tag" data-off>${text}</span>`;
+const chip = (label, on, act, data = '') => `<button type="button" class="m-tag" ${on ? 'data-on aria-pressed="true"' : 'data-off aria-pressed="false"'} data-act="${act}" ${data}>${label}</button>`;
+const goalById = id => S.goals.find(goal => goal.id === id);
+const goalTag = id => id === 'all' ? 'Every goal' : `Goal ${goalById(id).n}: ${goalById(id).short}`;
+const taskTag = task => `${task.goal === 'all' ? 'Every goal' : `Goal ${goalById(task.goal).n}`} · ${esc(task.init)}`;
+const liveInitiatives = goalId => S.initiatives.filter(item => item.goal === goalId && item.status !== 'finished');
+const openTasks = () => S.tasks.filter(task => task.owner !== 'done');
+
+function toast(text) {
+  const el = $('#toast');
+  el.textContent = text;
+  el.setAttribute('data-show', '');
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => el.removeAttribute('data-show'), 3200);
+}
+
+let dialogSubmit = null;
+function openDialog({ title, body, submit = 'Save', extra = '', onSubmit }) {
+  $('#dlg-title').textContent = title;
+  $('#dlg-body').innerHTML = body;
+  $('#dlg-foot').innerHTML = `${extra}<button type="button" class="m-btn" data-quiet data-act="closeDialog">${submit ? 'Cancel' : 'Close'}</button>${submit ? `<button type="submit" class="m-btn">${submit}</button>` : ''}`;
+  dialogSubmit = onSubmit || null;
+  $('#dlg').showModal();
+  const first = $('#dlg-body').querySelector('input:not([type=checkbox]):not([type=radio]), textarea, select');
+  if (first) first.focus();
+}
+$('#dlg-form').addEventListener('submit', event => {
+  event.preventDefault();
+  if (!dialogSubmit) return $('#dlg').close();
+  const result = dialogSubmit(new FormData(event.target));
+  if (result !== false) $('#dlg').close();
+  renderAll();
+});
+
+function goalOptions(selected, withAll = true) {
+  const options = S.goals.map(goal => `<option value="${goal.id}" ${goal.id === selected ? 'selected' : ''}>Goal ${goal.n}: ${esc(goal.title)}</option>`);
+  if (withAll) options.push(`<option value="all" ${selected === 'all' ? 'selected' : ''}>Every goal</option>`);
+  return options.join('');
+}
+function initOptions(goalId, selected) {
+  const names = goalId === 'all' ? ['Daily work'] : [...liveInitiatives(goalId).map(item => item.name), 'No initiative'];
+  return names.map(name => `<option ${name === selected ? 'selected' : ''}>${esc(name)}</option>`).join('');
+}
+document.addEventListener('change', event => {
+  if (event.target.name === 'goal' && event.target.form) {
+    const init = event.target.form.elements.init;
+    if (init) init.innerHTML = initOptions(event.target.value, '');
+  }
+  if (event.target.id === 'task-goal') {
+    S.taskFilter.goal = event.target.value;
+    renderAll();
+    $('#task-goal').focus();
+  }
+  if (event.target.name === 'freq') {
+    const day = event.target.form.elements.day;
+    day.innerHTML = dayOptions(event.target.value, '');
+  }
+});
+
+function newTaskDialog({ title = '', goal = 'g1', init = '' } = {}) {
+  openDialog({
+    title: 'Ask Tano for something',
+    body: `<p>Write what you need, in your own words. Tano answers on the Tasks page, usually within one working day.</p>
+      <label class="field"><span>What do you need?</span><textarea name="title" required placeholder="For example: send a second gift to our top 20 creators">${esc(title)}</textarea></label>
+      <label class="field"><span>For which goal?</span><select name="goal">${goalOptions(goal)}</select></label>
+      <label class="field"><span>For which initiative?</span><select name="init">${initOptions(goal, init)}</select></label>`,
+    submit: 'Send to Tano',
+    onSubmit: form => {
+      const text = form.get('title').trim();
+      if (!text) return false;
+      addTask({ owner: 'tano', title: text, detail: `You asked in the app on ${TODAY}. No answer from Tano yet.`, goal: form.get('goal'), init: form.get('init'), source: 'From the app', due: 'Answer by 10/12', comments: [{ who: 'Priya', when: TODAY, text }] });
+      toast('Sent. It is on the Tasks page now.');
+    },
+  });
+}
+function addTask(task) {
+  S.tasks.unshift({ id: `r${S.nextId++}`, comments: [], ...task });
+}
+
+// A task that no longer waits for the brand also leaves the calendar.
+function removeTodo(task) {
+  Object.keys(S.events).forEach(key => { S.events[key] = S.events[key].filter(([, text]) => text !== task.todo); });
+}
+// The same buttons everywhere a task waits for the brand: the Tasks page and the dialog.
+function taskButtons(task, lead = '') {
+  const data = `data-id="${task.id}"`;
+  return `<span class="m-btns">${task.talkTitle ? `<button type="button" class="m-btn" data-quiet data-act="taskTalk" ${data}>Ask for a call</button>` : ''}<button type="button" class="m-btn" ${lead} data-act="taskAction" ${data}>${esc(task.action)}</button></span>`;
+}
+
+function taskDialog(id) {
+  const task = S.tasks.find(item => item.id === id);
+  const ownerText = { you: tag('You must act', 'you'), tano: tag('Tano works on it', 'tano'), change: tag('Change by Tano'), done: tag('Done', 'good') }[task.owner];
+  const thread = task.comments.length
+    ? task.comments.map(comment => `<div class="say ${comment.who === 'Priya' ? 'me' : ''}"><b>${esc(comment.who)} · ${esc(comment.when)}</b>${esc(comment.text)}</div>`).join('')
+    : '<span class="m-small">No comments yet.</span>';
+  openDialog({
+    title: task.title,
+    body: `<div class="m-tags">${ownerText}${task.source ? offTag(task.source) : ''}${task.due ? `<span class="m-small">${esc(task.due)}</span>` : ''}</div>
+      <p>${esc(task.detail)}</p>
+      <div class="m-row"><label class="field"><span>Goal</span><select name="goal">${goalOptions(task.goal)}</select></label><label class="field"><span>Initiative</span><select name="init">${initOptions(task.goal, task.init)}</select></label></div>
+      <span class="m-label">Comments</span><div class="thread">${thread}</div>
+      <label class="field"><span>Write a comment</span><textarea name="comment" placeholder="${task.owner === 'change' ? 'Ask Tano about this change' : 'Your comment'}"></textarea></label>`,
+    extra: task.owner === 'you' ? taskButtons(task, 'data-line') : '',
+    onSubmit: form => {
+      task.goal = form.get('goal');
+      task.init = form.get('init');
+      const comment = form.get('comment').trim();
+      if (comment) {
+        task.comments.push({ who: 'Priya', when: TODAY, text: comment });
+        toast('Comment sent. Tano answers here, usually within one working day.');
+      } else {
+        toast('Saved.');
+      }
+    },
+  });
+}
+
+// The goal form follows the Tano Creator Impact Framework (tabs 02 and 03 of the sheet).
+// The four objectives, in the order of the weights in KPIS. "main" is the suggested main result.
+const OBJECTIVES = [
+  { id: 'awareness', name: 'More people see us', text: 'More creators, more posts and more views.', main: 'CI1' },
+  { id: 'balanced', name: 'A bit of everything', text: 'Creators, content and sales grow together.', main: 'CG1' },
+  { id: 'commerce', name: 'More sales', text: 'More orders, revenue and new customers.', main: 'CI6' },
+  { id: 'ads', name: 'More content for our ads', text: 'More good posts that you can use in ads.', main: 'CI10' },
+];
+const PILLARS = ['Community growth', 'Frequency', 'Content impact', 'Efficiency'];
+// w: the weight in %, one for each objective. low: a lower number is better. alert: a critical KPI in the framework.
+// now: the sample number of November. aim: the suggested target. title: how the goal reads, with {} for the number.
+const KPIS = [
+  { id: 'CG1', pillar: 0, name: 'Creators who post', text: 'Creators with one post or more in the month.', w: [10, 7, 5, 10], now: 118, aim: 140, alert: true, title: '{} creators who post' },
+  { id: 'CG2', pillar: 0, name: 'First-time creators', text: 'Creators who post about you for the first time.', w: [10, 6, 4, 5], now: 45, aim: 55, title: '{} first-time creators' },
+  { id: 'CG3', pillar: 0, name: 'Creators who post again', text: 'Creators of last month who also post this month.', w: [10, 6, 3, 5], unit: '%', now: 62, aim: 65, title: '{} of creators post again' },
+  { id: 'CG4', pillar: 0, name: 'Creators who sell', text: 'Creators with one order or more in the month.', w: [0, 6, 8, 0], now: 52, aim: 60, title: '{} creators who sell' },
+  { id: 'FR1', pillar: 1, name: 'Posts for each creator', text: 'All posts, divided by the creators who post.', w: [15, 12.5, 7.5, 10], now: 1.8, aim: 2, title: '{} posts for each creator' },
+  { id: 'FR2', pillar: 1, name: 'Creators who post twice or more', text: 'Their share of all the creators who post.', w: [15, 12.5, 7.5, 10], unit: '%', now: 44, aim: 48, title: '{} of creators post twice or more' },
+  { id: 'CI1', pillar: 2, name: 'Views', text: 'Views of the posts, without paid views.', w: [10, 6, 3, 8], now: 1180000, aim: 1300000, title: '{} views' },
+  { id: 'CI2', pillar: 2, name: 'Views for each post', text: 'The average of the posts with a view number.', w: [7.5, 4, 2, 5], now: 5500, aim: 6000, title: '{} views for each post' },
+  { id: 'CI3', pillar: 2, name: 'Engagement rate', text: 'Likes, comments, shares and saves, divided by views.', w: [7.5, 4, 2, 5], unit: '%', now: 4.8, aim: 5, title: '{} engagement rate' },
+  { id: 'CI4', pillar: 2, name: 'Link clicks', text: 'Clicks on the links of creators.', w: [3, 4, 6, 0], now: 14500, aim: 16000, title: '{} link clicks' },
+  { id: 'CI5', pillar: 2, name: 'Orders', text: 'Orders with a creator code or link.', w: [2, 6, 10, 0], now: 2480, aim: 2800, title: '{} orders' },
+  { id: 'CI6', pillar: 2, name: 'Revenue', text: 'The value of the orders with a creator code or link.', w: [0, 3, 8, 0], unit: '£', now: 83200, aim: 95000, title: '{} revenue' },
+  { id: 'CI7', pillar: 2, name: 'New customers', text: 'First orders of customers, with a creator code or link.', w: [0, 3, 9, 0], now: 1240, aim: 1400, title: '{} new customers' },
+  { id: 'CI9', pillar: 2, name: 'Posts that fit your ads', text: 'Their share of all the posts.', w: [0, 0, 0, 5], unit: '%', now: 30, aim: 35, title: '{} of posts fit your ads' },
+  { id: 'CI10', pillar: 2, name: 'Posts with ad rights', text: 'Posts that you get the rights for in the month.', w: [0, 0, 0, 7], now: 9, aim: 12, title: '{} posts with ad rights' },
+  // Tano can't measure this one yet, so the form doesn't show it. Its weight still counts for its pillar.
+  { id: 'CI12', pillar: 2, name: 'Posts that run in ads', w: [0, 0, 0, 5], later: true },
+  { id: 'EF1', pillar: 3, name: 'Cost for each creator who posts', text: 'Your spend, divided by the creators who post.', w: [5, 4, 2, 5], unit: '£', low: true, now: 110, aim: 100, title: '{} or less for each creator who posts' },
+  { id: 'EF2', pillar: 3, name: 'Cost for 1,000 views', text: 'Your spend for each 1,000 views.', w: [5, 4, 2, 5], unit: '£', low: true, now: 11, aim: 10, title: '{} or less for 1,000 views' },
+  { id: 'EF3', pillar: 3, name: 'Cost for each order', text: 'Your spend, divided by the orders.', w: [0, 3, 5, 0], unit: '£', low: true, now: 5.2, aim: 5, title: '{} or less for each order' },
+  { id: 'EF4', pillar: 3, name: 'Cost per new customer', text: 'Your spend, divided by the new customers.', w: [0, 5, 9, 0], unit: '£', low: true, now: 10.5, aim: 9.5, alert: true, title: '{} or less for each new customer' },
+  { id: 'EF5', pillar: 3, name: 'Return', text: 'Revenue for each £1 of spend.', w: [0, 4, 7, 0], unit: '£', now: 6.4, aim: 7, title: '{} revenue for each £1 of spend' },
+  { id: 'EF6', pillar: 3, name: 'Cost for each post with ad rights', text: 'What you pay for rights, divided by the posts.', w: [0, 0, 0, 10], unit: '£', low: true, now: 150, aim: 140, title: '{} or less for each post with ad rights' },
+  { id: 'EF8', pillar: 3, name: 'Good posts that you get rights for', text: 'Their share of the posts that fit your ads.', w: [0, 0, 0, 5], unit: '%', now: 14, aim: 16, title: '{} of good posts with ad rights' },
+];
+const kpiById = id => KPIS.find(kpi => kpi.id === id);
+const kpiNumber = (kpi, value) => {
+  const text = value.toLocaleString('en-GB', { minimumFractionDigits: kpi.unit === '£' && value % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  return kpi.unit === '£' ? `£${text}` : `${text}${kpi.unit || ''}`;
+};
+const lastMonth = kpi => `<span class="m-nowrap-text">November: ${kpiNumber(kpi, kpi.now)}.</span>`;
+const kpiTarget = (kpi, value) => `${kpiNumber(kpi, value)} or ${kpi.low ? 'less' : 'more'}`;
+// A target belongs to a month that has not started, as in the framework.
+const GOAL_MONTHS = Array.from({ length: 12 }, (_, index) => {
+  const last = new Date(2027, index + 1, 0, 12);
+  return { key: `2027-${String(index + 1).padStart(2, '0')}-${last.getDate()}`, name: last.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }), end: last.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) };
+});
+
+let draft = null;
+const draftObjective = () => OBJECTIVES.findIndex(item => item.id === draft.objective);
+const draftKpis = () => KPIS.filter(kpi => !kpi.later && kpi.w[draftObjective()] > 0);
+const draftChosen = () => draftKpis().filter(kpi => kpi.id === draft.main || !draft.off.has(kpi.id));
+const draftValue = kpi => draft.values[kpi.id] ?? kpi.aim.toLocaleString('en-GB');
+const readNumber = text => /^\d[\d,]*(\.\d+)?$/.test(text.trim()) ? Number(text.replace(/,/g, '')) : NaN;
+// A pillar with no chosen KPI gives its weight to the other pillars, in proportion.
+function pillarWeights(chosen) {
+  const full = PILLARS.map((_, pillar) => chosen.some(kpi => kpi.pillar === pillar) ? KPIS.filter(kpi => kpi.pillar === pillar).reduce((sum, kpi) => sum + kpi.w[draftObjective()], 0) : 0);
+  const total = full.reduce((sum, weight) => sum + weight, 0);
+  return full.map(weight => Math.round(weight / total * 100));
+}
+function draftTitle() {
+  const kpi = kpiById(draft.main);
+  const value = readNumber(draftValue(kpi));
+  return `${kpi.title.replace('{}', value > 0 ? kpiNumber(kpi, value) : '…')} in ${GOAL_MONTHS.find(month => month.key === draft.month).name}`;
+}
+function targetInput(kpi, off = false) {
+  return `<span class="num">${kpi.unit === '£' ? '<i>£</i>' : ''}<input id="t-${kpi.id}" data-kpi="${kpi.id}" inputmode="decimal" autocomplete="off" required value="${esc(draftValue(kpi))}" aria-label="Target: ${esc(kpi.name)}" ${off ? 'disabled' : ''} />${kpi.unit === '%' ? '<i>%</i>' : ''}</span>`;
+}
+function goalForm() {
+  const kpis = draftKpis();
+  const chosen = draftChosen();
+  const weights = pillarWeights(chosen);
+  const main = kpiById(draft.main);
+  const groups = PILLARS.map((name, pillar) => [name, pillar, kpis.filter(kpi => kpi.pillar === pillar)]);
+  const alerts = chosen.filter(kpi => kpi.alert || kpi.id === draft.main).map(kpi => `"${esc(kpi.name)}"`);
+  return `
+    <fieldset class="picks"><legend>1. What matters most to you?</legend>${OBJECTIVES.map(item => `<label class="pick"><input type="radio" id="o-${item.id}" name="objective" value="${item.id}" ${item.id === draft.objective ? 'checked' : ''} /><b>${item.name}</b><span class="m-small">${item.text}</span></label>`).join('')}</fieldset>
+    <label class="field"><span>2. Which result is your goal?</span><select id="goal-main">${groups.map(([name, , items]) => `<optgroup label="${name}">${items.map(kpi => `<option value="${kpi.id}" ${kpi.id === draft.main ? 'selected' : ''}>${kpi.name}</option>`).join('')}</optgroup>`).join('')}</select><span class="m-small">${main.text} ${lastMonth(main)}</span></label>
+    <div class="m-row">
+      <div class="field"><span>3. Your target${main.low ? ' (or less)' : ''}</span>${targetInput(main)}</div>
+      <label class="field"><span>4. In which month?</span><select id="goal-month">${GOAL_MONTHS.map(month => `<option value="${month.key}" ${month.key === draft.month ? 'selected' : ''}>${month.name}</option>`).join('')}</select></label>
+    </div>
+    <div class="m-card m-quiet"><span class="m-label">Your goal</span><b class="m-title" id="goal-preview">${esc(draftTitle())}</b></div>
+    <details class="more" id="goal-more" ${draft.open ? 'open' : ''}><summary>${chosen.length - 1} other targets <span class="m-small">Tano suggests them. You can change them.</span></summary>
+      <div class="m-col">
+        ${groups.map(([name, pillar, items]) => {
+          const rest = items.filter(kpi => kpi.id !== draft.main);
+          return `<div><div class="m-ask-row"><span class="m-label">${name}</span><span class="m-small">counts for ${weights[pillar]}%</span></div>${rest.map(kpi => {
+            const off = draft.off.has(kpi.id);
+            return `<div class="aim" ${off ? 'data-off' : ''}><label><input type="checkbox" id="on-${kpi.id}" data-on="${kpi.id}" ${off ? '' : 'checked'} /><span>${kpi.name}<span class="m-small m-block">${kpi.text} ${lastMonth(kpi)}</span></span></label><span class="m-small">${kpi.low ? 'or less' : 'or more'}</span>${targetInput(kpi, off)}</div>`;
+          }).join('')}</div>`;
+        }).join('')}
+        <span class="m-small">Tano warns you when one of these is more than 15% off its target: ${alerts.join(', ')}.</span>
+      </div>
+    </details>`;
+}
+function redrawGoalForm() {
+  const focus = document.activeElement && document.activeElement.id;
+  $('#goal-form').innerHTML = goalForm();
+  const again = focus && document.getElementById(focus);
+  if (again) again.focus();
+}
+function checkTarget(input) {
+  const value = readNumber(input.value);
+  const percent = kpiById(input.dataset.kpi).unit === '%';
+  input.setCustomValidity(!(value > 0) ? 'Write a number above 0.' : percent && value > 100 ? 'Write 100 or less.' : '');
+}
+$('#dlg-body').addEventListener('input', event => {
+  if (!event.target.dataset.kpi) return;
+  draft.values[event.target.dataset.kpi] = event.target.value;
+  checkTarget(event.target);
+  $('#goal-preview').textContent = draftTitle();
+});
+$('#dlg-body').addEventListener('change', event => {
+  const el = event.target;
+  if (el.name === 'objective') {
+    draft.objective = el.value;
+    draft.main = OBJECTIVES[draftObjective()].main;
+    draft.off.clear();
+  } else if (el.id === 'goal-main') draft.main = el.value;
+  else if (el.id === 'goal-month') draft.month = el.value;
+  else if (el.dataset.on) draft.off[el.checked ? 'delete' : 'add'](el.dataset.on);
+  else return;
+  redrawGoalForm();
+  $('#dlg-body').querySelectorAll('[data-kpi]').forEach(checkTarget);
+});
+// toggle and invalid do not bubble, so listen in the capture phase.
+$('#dlg-body').addEventListener('toggle', event => { if (event.target.id === 'goal-more') draft.open = event.target.open; }, true);
+$('#dlg-body').addEventListener('invalid', event => { const more = event.target.closest('details'); if (more) more.open = true; }, true);
+
+function addGoalDialog() {
+  draft = { objective: 'balanced', main: 'CG1', month: GOAL_MONTHS[2].key, values: {}, off: new Set(), open: false };
+  openDialog({
+    title: 'Add a goal',
+    body: `<div class="m-col" id="goal-form">${goalForm()}</div>`,
+    submit: 'Add the goal',
+    onSubmit: () => {
+      const n = S.goals.length + 1;
+      const id = `g${n}`;
+      const main = kpiById(draft.main);
+      const month = GOAL_MONTHS.find(item => item.key === draft.month);
+      const title = draftTitle();
+      const chosen = draftChosen();
+      const objective = OBJECTIVES[draftObjective()].name;
+      const targets = chosen.map(kpi => ({ id: kpi.id, value: readNumber(draftValue(kpi)) }));
+      S.goals.push({ id, n, short: main.name.toLowerCase(), title, isNew: true, objective, targets, weights: pillarWeights(chosen), progress: 0, plan: { text: 'New · no plan yet', tone: '' }, soFar: `New goal · November: ${kpiNumber(main, main.now)} · ends on ${month.end}`, daily: null, note: 'Tano proposes the initiatives and the forecast for this goal by 11/12.' });
+      (S.events[month.key] = S.events[month.key] || []).push(['goal', `Goal ${n} ends: ${title}`]);
+      addTask({ owner: 'tano', title: `Propose initiatives and a forecast for goal ${n}`, detail: `You added goal ${n} on ${TODAY}. Tano proposes the initiatives and the forecast by 11/12.`, goal: id, init: 'No initiative', source: 'From the app', due: 'Ready by 11/12' });
+      toast(`Goal ${n} added. Tano proposes initiatives and a forecast by 11/12.`);
+    },
+  });
+  $('#o-balanced').focus();
+}
+function goalTargetsDialog(id) {
+  const goal = goalById(id);
+  openDialog({
+    title: `Goal ${goal.n}: ${goal.targets.length} ${goal.targets.length === 1 ? 'target' : 'targets'}`,
+    body: `<p><b>${esc(goal.title)}.</b> What matters most: ${goal.objective.toLowerCase()}.</p>${PILLARS.map((name, pillar) => {
+      const rows = goal.targets.map(target => ({ kpi: kpiById(target.id), value: target.value })).filter(row => row.kpi.pillar === pillar);
+      return rows.length ? `<div><div class="m-ask-row"><span class="m-label">${name}</span><span class="m-small">counts for ${goal.weights[pillar]}%</span></div>${rows.map(({ kpi, value }) => `<div class="aim"><span>${kpi.name}</span><b>${kpiTarget(kpi, value)}</b></div>`).join('')}</div>` : '';
+    }).join('')}`,
+    submit: '',
+  });
+}
+
+// Documents on the Brand page. The prototype keeps only the name of each file: it does not read or send it.
+// So what it "extracts" is always the same samples.
+const DOC_TYPES = ['pdf', 'doc', 'docx', 'ppt', 'pptx', 'key', 'txt', 'md', 'png', 'jpg', 'jpeg'];
+const SAMPLE_PERSONAS = [
+  { id: 'busy', name: 'Busy Beth', text: '34, works full time, two small children. Wants a routine that takes three minutes.' },
+  { id: 'careful', name: 'Careful Aoife', text: '29, has sensitive skin. Wants to see real skin before she buys.' },
+  { id: 'curious', name: 'Curious Sophie', text: '27, reads every ingredient. Trusts honest reviews more than ads.' },
+];
+const SAMPLE_INITIATIVES = [
+  { id: 'gift', name: 'Mother\'s Day gift guide', target: '40 creators post a gift idea', start: '2027-02-15', end: '2027-03-07' },
+  { id: 'barrier', name: 'Barrier Cream launch', target: '60 creators show the new Barrier Cream', start: '2027-02-22', end: '2027-03-21' },
+  { id: 'refill', name: 'Refill routine', target: '25 creators show how they refill a bottle', start: '2027-03-01', end: '2027-03-31' },
+];
+const SAMPLE_CREATORS = [
+  { id: 'maya.mornings', who: '@maya.mornings', platform: 'Instagram', followers: 42000, country: 'United Kingdom' },
+  { id: 'saoirse.skin.diary', who: '@saoirse.skin.diary', platform: 'TikTok', followers: 58000, country: 'Ireland' },
+  { id: 'gemma.at.the.sink', who: '@gemma.at.the.sink', platform: 'Instagram', followers: 19000, country: 'United Kingdom' },
+  { id: 'slow.skin.priyanka', who: '@slow.skin.priyanka', platform: 'TikTok', followers: 110000, country: 'United Kingdom' },
+  { id: 'aoibhinn.glows', who: '@aoibhinn.glows', platform: 'TikTok', followers: 136000, country: 'Ireland' },
+  { id: 'katie.keeps.calm', who: '@katie.keeps.calm', platform: 'Instagram', followers: 87000, country: 'United Kingdom' },
+  { id: 'bare.face.beth', who: '@bare.face.beth', platform: 'TikTok', followers: 73000, country: 'United Kingdom' },
+  { id: 'the.sunday.shelf', who: '@the.sunday.shelf', platform: 'Instagram', followers: 31000, country: 'United Kingdom' },
+  { id: 'roisin.routine', who: '@roisin.routine', platform: 'Instagram', followers: 26000, country: 'Ireland' },
+  { id: 'nadia.no.filter', who: '@nadia.no.filter', platform: 'TikTok', followers: 14000, country: 'United Kingdom' },
+  { id: 'tilly.two.minutes', who: '@tilly.two.minutes', platform: 'TikTok', followers: 9500, country: 'United Kingdom' },
+  { id: 'ciara.by.the.sea', who: '@ciara.by.the.sea', platform: 'Instagram', followers: 7200, country: 'Ireland' },
+];
+const PERSONA_CREATORS = [
+  { who: '@ellies.bathroom.shelf', fits: 'careful', where: 'Instagram · 38,000 followers · United Kingdom', followers: '81% women, mostly 25 to 34', why: 'Posts a calm evening routine each week', color: '#ead3c8' },
+  { who: '@niamh.barefaced', fits: 'careful', where: 'TikTok · 64,000 followers · Ireland', followers: '77% women, mostly 25 to 34', why: 'Shows her skin with no filter', color: '#cfddd3' },
+  { who: '@two.step.tess', fits: 'busy', where: 'Instagram · 12,500 followers · United Kingdom', followers: '84% women, mostly 30 to 40', why: 'Short routines for people with no time', color: '#dcd6eb' },
+  { who: '@the.calm.skin.edit', fits: 'curious', where: 'TikTok · 91,000 followers · United Kingdom', followers: '79% women, mostly 25 to 40', why: 'Honest reviews, talking to the camera', color: '#ede0be' },
+  { who: '@harriet.after.seven', fits: 'busy', where: 'Instagram · 23,000 followers · United Kingdom', followers: '88% women, mostly 30 to 40', why: 'Everyday life with two small children', color: '#d6e3ea' },
+  { who: '@orla.keeps.it.simple', fits: 'curious', where: 'TikTok · 47,000 followers · Ireland', followers: '74% women, mostly 25 to 34', why: 'Explains one product at a time', color: '#f0d9d9' },
+];
+const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
+const dayMonth = key => shortDate(new Date(`${key}T12:00:00`));
+const personaCreators = () => PERSONA_CREATORS.filter(creator => S.personas.some(persona => persona.id === creator.fits));
+let personaRun = 0;
+function resetPersonaSearch() { personaRun += 1; S.personaSearch = ''; }
+function addDocs(files) {
+  const names = [...files].map(file => file.name);
+  const good = names.filter(name => DOC_TYPES.includes(name.split('.').pop().toLowerCase()));
+  S.docs.push(...[...new Set(good)].filter(name => !S.docs.includes(name)));
+  if (good.length < names.length) toast('Tano can\'t use this file type. Use PDF, Word, PowerPoint, Keynote, text or an image.');
+  renderAll();
+  if (good.length) $('#extract-personas').focus();
+}
+document.addEventListener('change', event => { if (event.target.id === 'doc-files') addDocs(event.target.files); });
+['dragover', 'dragleave', 'drop'].forEach(type => document.addEventListener(type, event => {
+  const drop = event.target.closest && event.target.closest('.drop');
+  if (!drop) return;
+  event.preventDefault();
+  drop.toggleAttribute('data-over', type === 'dragover');
+  if (type === 'drop') addDocs(event.dataTransfer.files);
+}));
+// Adds only what is not in the list yet, so a second press never makes doubles and keeps the changes of the brand.
+function extract(kind, list, samples, word) {
+  if (S.extracting) return;
+  S.extracting = kind;
+  setTimeout(() => {
+    S.extracting = '';
+    const read = S.docs.length > 0;
+    if (read) {
+      const fresh = samples.map((item, index) => ({ ...item, from: S.docs[index % S.docs.length] })).filter(item => !list.some(old => old.id === item.id));
+      list.push(...fresh);
+      if (kind === 'personas' && fresh.length) resetPersonaSearch();
+      if (kind === 'creators') S.namedSearch = '';
+      toast(fresh.length ? `${plural(fresh.length, word)} found in your documents.` : `No new ${word} found in your documents.`);
+    }
+    renderAll();
+    const card = $(`#card-${kind}`);
+    if (read && card) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, 1200);
+}
+const fromDoc = name => `<span class="m-for"><span class="m-tag" data-off><span class="clip">From: ${esc(name)}</span></span></span>`;
+function docsCard() {
+  const off = S.docs.length && !S.extracting ? '' : 'disabled';
+  const button = (kind, act, label) => `<button type="button" class="m-btn" id="extract-${kind}" data-act="${act}" ${off}>${S.extracting === kind ? 'Reading your documents…' : label}</button>`;
+  return `<div class="m-card"><div class="m-title">Your documents</div>
+      <span class="m-small">Upload your brand book, briefs and decks.</span>
+      <label class="drop"><input type="file" id="doc-files" multiple accept="${DOC_TYPES.map(type => `.${type}`).join(',')}" /><b>${S.docs.length ? 'Add more documents' : 'Upload your documents'}</b><span class="m-small">Drop the files here, or press to choose. PDF, Word, PowerPoint, Keynote, text or image.</span></label>
+      ${S.docs.length ? `<div class="m-tags">${S.docs.map((name, index) => `<button type="button" class="m-tag" data-act="removeDoc" data-i="${index}" aria-label="Remove ${esc(name)}"><span class="clip">${esc(name)}</span>&nbsp;✕</button>`).join('')}</div>` : ''}
+      <div class="m-btns">${button('personas', 'extractPersonas', 'Extract personas')}${button('initiatives', 'extractInitiatives', 'Extract initiatives')}${button('creators', 'extractCreators', 'Extract creators')}</div>
+      ${S.docs.length ? (S.personas.length || S.found.length || S.named.some(creator => creator.from) ? '' : '<span class="m-small">Press a button. What Tano finds shows on this page.</span>') : '<span class="m-small">Upload a document first. Then you can use the three buttons.</span>'}
+      <span class="m-small">Prototype: your files stay on your computer and nobody reads them. The results are samples.</span>
+    </div>`;
+}
+function personaCard() {
+  if (!S.personas.length) return '';
+  const busy = S.personaSearch === 'busy';
+  const creators = personaCreators();
+  const results = S.personaSearch === 'done' ? `
+      <div class="m-title">${plural(creators.length, 'creator')} for your personas</div>
+      <div class="m-list">${creators.map(creator => `<div class="m-item"><span class="face" style="background:${creator.color}" aria-hidden="true">${creator.who[1].toUpperCase()}</span><span class="m-grow"><b>${creator.who}</b><span class="m-small m-block">${creator.where}</span></span><span class="m-grow">${creator.why}<span class="m-small m-block">Followers: ${creator.followers}</span></span><span class="fit">${tag(`<span class="clip">Fits: ${esc(S.personas.find(persona => persona.id === creator.fits).name)}</span>`, 'good')}</span></div>`).join('')}</div>` : '';
+  return `<div class="m-card" id="card-personas"><div class="m-title">Your personas · ${S.personas.length}</div>
+      <span class="m-small">A persona describes a customer that you want to reach. Change what is wrong, then search for creators whose followers are like your personas.</span>
+      <div class="m-list">${S.personas.map(persona => `<div class="m-item"><span class="m-grow"><b>${esc(persona.name)}</b><span class="m-block">${esc(persona.text)}</span>${fromDoc(persona.from)}</span><span class="m-btns"><button type="button" class="m-btn" data-line data-act="editPersona" data-id="${persona.id}" aria-label="Change ${esc(persona.name)}">Change</button><button type="button" class="m-btn" data-quiet data-act="removePersona" data-id="${persona.id}" aria-label="Remove ${esc(persona.name)}">Remove</button></span></div>`).join('')}</div>
+      <div><button type="button" class="m-btn" data-act="searchPersonas" ${busy ? 'disabled' : ''}>${busy ? 'Searching…' : 'Search creators'}</button></div>${results}
+    </div>`;
+}
+function foundCard() {
+  if (!S.found.length) return '';
+  return `<div class="m-card" id="card-initiatives"><div class="m-title">Initiatives in your documents · ${S.found.length}</div>
+      <span class="m-small">Nothing starts by itself. Check an initiative and add it. Then Tano makes the plan and asks for your yes.</span>
+      <div class="m-list">${S.found.map(item => `<div class="m-item"><span class="m-grow"><b>${esc(item.name)}</b><span class="m-block">${esc(item.target)}</span><span class="m-small m-block">${dayMonth(item.start)} to ${dayMonth(item.end)}</span>${fromDoc(item.from)}</span>${item.added
+        ? `<span class="m-btns" style="align-items:center">${tag('Added', 'good')}<button type="button" class="m-btn" data-line data-act="openInitiatives">See it</button></span>`
+        : `<span class="m-btns"><button type="button" class="m-btn" data-act="checkFound" data-id="${item.id}" aria-label="Check and add ${esc(item.name)}">Check and add</button><button type="button" class="m-btn" data-quiet data-act="removeFound" data-id="${item.id}" aria-label="Remove ${esc(item.name)}">Remove</button></span>`}</div>`).join('')}</div>
+    </div>`;
+}
+const NAMED_SHOWN = 5;
+function namedResults() {
+  const words = S.namedSearch.trim().toLowerCase().split(/\s+/);
+  const matches = S.named.filter(creator => words.every(word => `${creator.who} ${creator.platform} ${creator.country}`.toLowerCase().includes(word))).sort((a, b) => b.followers - a.followers);
+  if (!matches.length) return `<span class="m-small">No creator for "${esc(S.namedSearch.trim())}".</span>`;
+  return `<div class="m-list m-tight">${matches.slice(0, NAMED_SHOWN).map(creator => `<div class="m-item"><span><b>${creator.who}</b><span class="m-small m-block">${creator.platform} · ${creator.country}</span></span><b class="m-r">${creator.followers.toLocaleString('en-GB')}</b></div>`).join('')}</div>`;
+}
+function namedCard() {
+  return `<div class="m-card m-mini" id="card-creators"><div class="m-ask-row"><div class="m-title">Creators · most followers</div><span class="m-small">${S.named.length} in all</span></div>
+      <input type="search" class="m-search" id="named-search" value="${esc(S.namedSearch)}" placeholder="Search a creator" aria-label="Search a creator" autocomplete="off" />
+      <div id="named-results" aria-live="polite">${namedResults()}</div>
+    </div>`;
+}
+// Only the results are drawn again, so the search field keeps its focus.
+document.addEventListener('input', event => {
+  if (event.target.id !== 'named-search') return;
+  S.namedSearch = event.target.value;
+  $('#named-results').innerHTML = namedResults();
+});
+function checkFoundDialog(id) {
+  const found = S.found.find(item => item.id === id);
+  openDialog({
+    title: 'Check the initiative',
+    body: `<p>Tano found this in "${esc(found.from)}". Change what is wrong.</p>
+      <label class="field"><span>Name</span><input name="name" value="${esc(found.name)}" required pattern=".*\\S.*" /></label>
+      <label class="field"><span>Target</span><input name="target" value="${esc(found.target)}" required pattern=".*\\S.*" /></label>
+      <div class="m-row"><label class="field"><span>Start</span><input name="start" type="date" value="${found.start}" min="${TODAY_KEY}" required /></label><label class="field"><span>End</span><input name="end" type="date" value="${found.end}" min="${found.start}" required /></label></div>
+      <label class="field"><span>For which goal?</span><select name="goal">${goalOptions('g2', false)}</select></label>`,
+    submit: 'Add the initiative',
+    onSubmit: form => {
+      const name = form.get('name').trim();
+      const target = form.get('target').trim();
+      const [start, end, goal] = ['start', 'end', 'goal'].map(key => form.get(key));
+      Object.assign(found, { name, target, start, end, added: true });
+      const days = Math.round((new Date(`${start}T12:00:00Z`) - new Date(`${TODAY_KEY}T12:00:00Z`)) / 86400000);
+      S.initiatives.push({ id: `doc-${id}`, goal, name, dates: `${dayMonth(start)} to ${dayMonth(end)} · ${days ? `starts in ${plural(days, 'day')}` : 'starts today'}`, starts: dayMonth(start), status: 'plan', target, creators: 'Tano proposes them by 11/12', adds: 'Tano works it out by 11/12', progress: null, progressText: `You added it on ${TODAY} · Tano makes the plan by 11/12, then asks for your yes`, plan: null, onPlan: null, home: null });
+      (S.events[start] = S.events[start] || []).push(['goal', `${name} starts, if you say yes`]);
+      (S.events[end] = S.events[end] || []).push(['goal', `${name} ends`]);
+      addTask({ owner: 'tano', title: `Make the plan for "${name}"`, detail: `You added this initiative on ${TODAY}, from "${found.from}". Tano asks for your yes before it starts.`, goal, init: name, source: 'From the app', due: 'Ready by 11/12' });
+      toast('Added. Tano makes the plan by 11/12, then asks for your yes.');
+    },
+  });
+}
+document.addEventListener('change', event => {
+  if (event.target.name === 'start' && event.target.form) event.target.form.elements.end.min = event.target.value;
+});
+
+const ACT = {
+  closeDialog: () => $('#dlg').close(),
+  go: data => { location.hash = data.page; },
+  myTasks: () => { S.taskFilter = { owner: 'you', goal: 'any' }; location.hash = 'tasks'; },
+  toggleOnboarding: () => { location.hash = S.onboarding ? 'home' : 'onboarding'; },
+  taskTalk: data => {
+    const task = S.tasks.find(item => item.id === data.id);
+    task.owner = 'tano';
+    task.title = task.talkTitle;
+    task.detail = `You asked for a call on ${TODAY}. Your Tano team calls you today.`;
+    task.due = 'Call today';
+    removeTodo(task);
+    if ($('#dlg').open) $('#dlg').close();
+    toast('Your Tano team calls you about it today.');
+  },
+  newTask: data => newTaskDialog({ title: data.title || '', goal: data.goal || 'g1', init: data.init || '' }),
+  openTask: data => taskDialog(data.id),
+  taskAction: data => {
+    const task = S.tasks.find(item => item.id === data.id);
+    task.owner = 'done';
+    task.title = task.doneTitle || task.title;
+    task.detail = task.doneText;
+    task.due = `Done on ${TODAY}`;
+    removeTodo(task);
+    if ($('#dlg').open) $('#dlg').close();
+    toast(task.doneToast || `Done: ${task.title.toLowerCase()}. Tano sees it now.`);
+  },
+  taskOwner: data => { S.taskFilter.owner = data.v; },
+  initFilter: data => { S.initFilter = data.v; },
+  approveJan: () => {
+    const jan = S.initiatives.find(item => item.id === 'jan');
+    jan.status = 'approved';
+    jan.dates = '2 Jan to 31 Jan · starts in 24 days';
+    jan.progressText = `Approved on ${TODAY} · starts on 2 Jan · result ready on 2 Feb`;
+    S.events['2027-01-02'] = [['goal', 'January reset starts']];
+    addTask({ owner: 'done', title: 'Approve the January reset', detail: `You approved it on ${TODAY}.`, goal: 'g2', init: 'January reset', source: 'From the app', due: `Done on ${TODAY}` });
+    toast('Approved. The January reset starts on 2 Jan.');
+  },
+  changeInit: data => {
+    const item = S.initiatives.find(initiative => initiative.id === data.id);
+    newTaskDialog({ title: `Change the initiative "${item.name}": `, goal: item.goal, init: item.name });
+  },
+  addGoal: addGoalDialog,
+  goalTargets: data => goalTargetsDialog(data.id),
+  calView: data => { S.cal.view = data.v; },
+  calWeek: data => { S.cal.week = Math.max(0, Math.min(4, S.cal.week + Number(data.d))); },
+  calOpen: data => { S.cal.view = 'week'; S.cal.week = Number(data.w); window.scrollTo(0, 0); },
+  addDate: () => openDialog({
+    title: 'Add a key date',
+    body: `<p>A key date is a day that matters to your brand: a launch, a sale, a closed warehouse. Tano plans the work around it.</p>
+      <label class="field"><span>What happens?</span><input name="text" required placeholder="For example: new cleanser launch" /></label>
+      <label class="field"><span>When?</span><input name="date" type="date" required min="2026-11-30" max="2027-01-03" value="2026-12-18" /></label>`,
+    submit: 'Add the date',
+    onSubmit: form => {
+      const key = form.get('date');
+      (S.events[key] = S.events[key] || []).push(['key', form.get('text').trim()]);
+      const index = CAL_WEEKS.findIndex(monday => key >= dateKey(monday) && key <= dateKey(addDays(monday, 6)));
+      if (index >= 0) S.cal.week = index;
+      toast('Added. Tano plans the work around it.');
+    },
+  }),
+  confirmG2: () => {
+    S.g2Confirmed = true;
+    addTask({ owner: 'done', title: 'Agree to the forecast for goal 2, January to March', detail: `You agreed on ${TODAY}.`, goal: 'g2', init: 'No initiative', source: 'From the app', due: `Done on ${TODAY}` });
+    toast('Agreed. This forecast is now the plan of goal 2.');
+  },
+  changeLimits: () => openDialog({
+    title: 'Change your limits',
+    body: `<p>Tano never goes over these limits, for every goal. A change counts from tomorrow.</p>${S.limits.map(limit => `<label class="field"><span>${limit.name}</span><input name="${limit.key}" value="${esc(limit.value)}" required /></label>`).join('')}`,
+    onSubmit: form => {
+      S.limits.forEach(limit => { limit.value = form.get(limit.key).trim(); });
+      toast('Saved. Tano uses the new limits from tomorrow.');
+    },
+  }),
+  editReport: data => reportDialog(data.id),
+  newReport: () => reportDialog(null),
+  sendReport: data => {
+    const report = S.recurring.find(item => item.id === data.id);
+    if ($('#dlg').open) $('#dlg').close();
+    toast(`Sent "${report.name}" to ${report.to}.`);
+  },
+  switchReport: data => {
+    const report = S.recurring.find(item => item.id === data.id);
+    report.on = !report.on;
+    if ($('#dlg').open) $('#dlg').close();
+    toast(report.on ? `"${report.name}" is on again.` : `"${report.name}" is off. Nothing goes out until you switch it on.`);
+  },
+  contentFilter: data => { S.contentFilter = data.v; },
+  searchAllPosts: () => { S.contentFilter = 'sales'; },
+  getRights: data => {
+    const post = S.posts.find(item => item.id === data.id);
+    post.state = post.rights ? 'renew' : 'rights';
+    addTask({ owner: 'tano', title: `${post.rights ? 'Renew the ad rights' : 'Get ad rights'} for the post of ${post.who}`, detail: `You asked on ${TODAY}. Tano writes to the creator. The fee is £150, from your usage rights limit.`, goal: 'all', init: 'Daily work', source: 'From the app', due: 'Answer by 14/12' });
+    toast('Asked. Tano writes to the creator today.');
+  },
+  askFix: data => {
+    const post = S.posts.find(item => item.id === data.id);
+    post.state = 'fix';
+    addTask({ owner: 'tano', title: `Ask ${post.who} to fix the post: ${post.fix}`, detail: `You asked on ${TODAY}. Tano writes to the creator.`, goal: 'all', init: 'Daily work', source: 'From the app', due: 'Answer by 11/12' });
+    toast('Asked. Tano writes to the creator today.');
+  },
+  removeDoc: data => { S.docs.splice(Number(data.i), 1); },
+  extractPersonas: () => extract('personas', S.personas, SAMPLE_PERSONAS, 'persona'),
+  extractInitiatives: () => extract('initiatives', S.found, SAMPLE_INITIATIVES, 'initiative'),
+  extractCreators: () => extract('creators', S.named, SAMPLE_CREATORS, 'creator'),
+  checkFound: data => checkFoundDialog(data.id),
+  removeFound: data => { S.found.splice(S.found.findIndex(item => item.id === data.id), 1); },
+  openInitiatives: () => { S.initFilter = 'open'; location.hash = 'initiatives'; },
+  editPersona: data => {
+    const persona = S.personas.find(item => item.id === data.id);
+    openDialog({
+      title: 'Change the persona',
+      body: `<label class="field"><span>Name</span><input name="name" value="${esc(persona.name)}" required pattern=".*\\S.*" /></label><label class="field"><span>Who is it, and what does this person want?</span><textarea name="text" required>${esc(persona.text)}</textarea></label>`,
+      onSubmit: form => {
+        persona.name = form.get('name').trim();
+        persona.text = form.get('text').trim();
+        resetPersonaSearch();
+        toast('Saved.');
+      },
+    });
+  },
+  removePersona: data => { S.personas.splice(S.personas.findIndex(item => item.id === data.id), 1); resetPersonaSearch(); },
+  searchPersonas: () => {
+    resetPersonaSearch();
+    S.personaSearch = 'busy';
+    const run = personaRun;
+    setTimeout(() => {
+      if (run !== personaRun) return;
+      S.personaSearch = 'done';
+      toast(`${plural(personaCreators().length, 'creator')} found.`);
+      renderAll();
+    }, 1200);
+  },
+  launch: () => {
+    S.launched = true;
+    toast('Launched. Tano sends the first invitations today.');
+  },
+};
+
+document.addEventListener('click', event => {
+  const el = event.target.closest('[data-act]');
+  if (!el) return;
+  const action = ACT[el.dataset.act];
+  if (!action) return;
+  event.preventDefault();
+  event.stopPropagation();
+  action(el.dataset, el);
+  renderAll();
+});
+document.addEventListener('keydown', event => {
+  if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('.m-card.clickable, .m-item.clickable, tr.clickable')) {
+    event.preventDefault();
+    event.target.click();
+  }
+});
+
+function renderNav() {
+  const youCount = S.tasks.filter(task => task.owner === 'you').length;
+  if (S.onboarding) {
+    $('#nav').innerHTML = `<a href="#onboarding" aria-current="page">Onboarding</a><span class="dim">The other pages open after the launch</span>`;
+    $('#who-btn').textContent = 'Back to the app';
+    return;
+  }
+  $('#nav').innerHTML = PAGES.map(page => `<a href="#${page}" ${page === currentPage() ? 'aria-current="page"' : ''}>${PAGE_NAMES[page]}${page === 'tasks' && youCount ? `<span class="badge" aria-label="${youCount} for you">${youCount}</span>` : ''}</a>`).join('');
+  $('#who-btn').textContent = 'New brand view';
+}
+
+function goalCardHome(goal) {
+  const rows = liveInitiatives(goal.id).map(item => {
+    const right = item.home
+      ? `<b>${item.home.value}</b><span class="m-tag m-state"${item.home.tone ? ` data-${item.home.tone}` : ''}>${item.home.text}</span>`
+      : item.status === 'approved' ? tag('Approved · starts 2 Jan', 'good') : item.status === 'plan' ? tag('Tano makes the plan', 'tano') : tag('You · Needs your yes', 'you');
+    const sub = item.id === 'jan' ? ' <span class="m-small">starts 2 Jan · target: 80 new creators</span>' : item.status === 'plan' ? ` <span class="m-small">starts ${item.starts}</span>` : '';
+    return `<div class="m-item m-nowrap clickable" tabindex="0" role="link" data-act="go" data-page="initiatives"><span class="m-grow">${esc(item.name)}${sub}</span>${right}</div>`;
+  }).join('');
+  const daily = goal.daily ? `<div class="m-item m-nowrap"><span class="m-grow">Daily work <span class="m-small">no end date</span></span><b>${goal.daily.value}</b><span class="m-tag m-state"${goal.daily.tone ? ` data-${goal.daily.tone}` : ''}>${goal.daily.text}</span></div>` : '';
+  const list = rows || daily ? `<span class="m-label">Initiatives for this goal</span><div class="m-list">${rows}${daily}</div>` : '<span class="m-small">No initiative yet.</span>';
+  return `<div class="m-card"${goal.isNew ? ' data-empty' : ''}>
+    <div class="m-ask-row"><span class="m-label">Goal ${goal.n}</span>${tag(goal.plan.text, goal.plan.tone)}</div>
+    <div class="m-title">${esc(goal.title)}</div>
+    <div class="m-bar" data-grad><i style="width:${goal.progress}%"></i></div>
+    <span class="m-small">${esc(goal.soFar)}</span>
+    ${goal.targets ? `<span><button type="button" class="link m-small" data-act="goalTargets" data-id="${goal.id}">See ${goal.targets.length === 1 ? 'the target' : `the ${goal.targets.length} targets`}</button></span>` : ''}
+    ${list}
+    <span class="m-small">${esc(goal.note)} ${goal.id === 'g1' ? '<button type="button" class="link m-small" data-act="go" data-page="forecast">Open the Forecast</button>' : ''}</span>
+  </div>`;
+}
+
+function renderHome() {
+  const waiting = S.tasks.filter(task => task.owner === 'you').length;
+  const waitingText = waiting ? `<b>${waiting} ${waiting === 1 ? 'task is' : 'tasks are'} waiting for you</b>` : 'No task is waiting for you.';
+  $('#page-home').innerHTML = `
+    <div class="m-head"><h1 class="m-h" id="h-home">Good morning, Priya</h1><p class="m-sub">You have ${S.goals.length} goals. Your creators made £27,300 so far in December. That is 27% of goal 1.</p></div>
+    <div class="m-card"><div class="m-ask-row"><span>${waitingText}</span>${waiting ? '<button type="button" class="m-btn" data-act="myTasks">See the tasks</button>' : ''}</div></div>
+    <div class="m-ask-row"><span class="m-title">Your goals · ${S.goals.length}</span><button type="button" class="m-btn" data-line data-act="addGoal">+ Add a goal</button></div>
+    <div class="m-row">${S.goals.map(goalCardHome).join('')}</div>
+    <div class="m-row">
+      <div class="m-card"><span class="m-label">Revenue</span><span class="m-big">£27,300</span><span class="m-small">From creator codes and links</span></div>
+      <div class="m-card"><span class="m-label">Spend</span><span class="m-big">£4,180</span><span class="m-small">Commission, gifts and fees</span></div>
+      <div class="m-card"><span class="m-label">Return</span><span class="m-big">6.5×</span><span class="m-small">Revenue for each £1 of spend</span></div>
+      <div class="m-card"><span class="m-label">Cost per new customer</span><span class="m-big">£9.40</span><span class="m-small">£1.10 less than November</span></div>
+    </div>
+    <span class="m-small">Counted as: orders with a creator code or link. Updated today at 09:00.</span>
+    <div class="m-row">
+      <div class="m-card"><div class="m-title">What Tano did this week</div>
+        <div class="m-list">
+          <div class="m-item"><span class="m-num">240</span><span class="m-grow">creators invited</span></div>
+          <div class="m-item"><span class="m-num">31</span><span class="m-grow">creators joined</span></div>
+          <div class="m-item"><span class="m-num">18</span><span class="m-grow">gifts sent</span></div>
+          <div class="m-item"><span class="m-num">57</span><span class="m-grow">posts found</span></div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function taskCard(task) {
+  const owner = { you: tag('You must act', 'you'), tano: tag('Tano works on it', 'tano'), change: tag('Change by Tano'), done: tag('Done', 'good') }[task.owner];
+  const right = task.owner === 'you'
+    ? taskButtons(task)
+    : task.owner === 'tano' ? tag('In progress')
+    : task.owner === 'change' ? `<button type="button" class="m-btn" data-line data-act="openTask" data-id="${task.id}">Ask about it</button>` : '';
+  return `<div class="m-card clickable" tabindex="0" role="button" data-act="openTask" data-id="${task.id}"><div class="m-ask-row"><span class="m-own" style="display:flex">${owner}</span><span class="m-grow"><b>${esc(task.title)}</b><span class="m-small m-block">${esc(task.detail)}</span><span class="m-for">${offTag(taskTag(task))}</span></span>${task.source ? offTag(task.source) : ''}${task.due ? `<span class="m-small">${esc(task.due)}</span>` : ''}${right}</div></div>`;
+}
+
+function renderTasks() {
+  const byOwner = owner => owner === 'open' ? openTasks() : S.tasks.filter(task => task.owner === owner);
+  const inGoal = owner => byOwner(owner).filter(task => S.taskFilter.goal === 'any' || task.goal === S.taskFilter.goal);
+  const ownerChips = [['open', 'All open'], ['you', 'You must act'], ['tano', 'Tano works on it'], ['change', 'Changes by Tano'], ['done', 'Done']]
+    .map(([value, label]) => chip(`${label} · ${inGoal(value).length}`, S.taskFilter.owner === value, 'taskOwner', `data-v="${value}"`)).join('');
+  const goalPick = [['any', 'All goals'], ...S.goals.map(goal => [goal.id, `Goal ${goal.n}: ${esc(goal.short)}`]), ['all', 'Daily work']]
+    .map(([value, label]) => `<option value="${value}" ${S.taskFilter.goal === value ? 'selected' : ''}>${label}</option>`).join('');
+  const shown = inGoal(S.taskFilter.owner);
+  const youCount = byOwner('you').length;
+  const tanoCount = byOwner('tano').length;
+  $('#page-tasks').innerHTML = `
+    <div class="m-ask-row"><div class="m-head m-grow"><h1 class="m-h" id="h-tasks">Tasks</h1><p class="m-sub">You have ${youCount} ${youCount === 1 ? 'thing' : 'things'} to do. Tano works on ${tanoCount} ${tanoCount === 1 ? 'thing' : 'things'} that you asked for.</p></div><button type="button" class="m-btn" data-act="newTask">+ Ask Tano for something</button></div>
+    <div class="m-ask-row"><div class="m-tags">${ownerChips}</div><select class="m-pick" id="task-goal" aria-label="Show tasks for">${goalPick}</select></div>
+    ${shown.length ? shown.map(taskCard).join('') : '<div class="m-card" data-empty><span class="m-small">No task here.</span></div>'}
+    <span class="m-small">What you ask by email, Slack, Teams or in a call is here too. Tano adds the goal and the initiative to each task, and you can change them. A press on a card opens it, with its comments.</span>`;
+}
+
+function initiativeCard(item) {
+  if (item.status === 'finished') {
+    const reached = !item.result.includes('Not reached');
+    return `<div class="m-card"><div class="m-ask-row"><span class="m-grow"><b class="m-title">${esc(item.name)}</b><span class="m-small m-block">${esc(item.dates)}</span></span>${tag('Finished', '')}</div><div class="m-ask-row"><span>${esc(item.result.replace(/ · (Reached|Not reached)$/, ''))}</span>${tag(reached ? 'Reached' : 'Not reached', reached ? 'good' : 'warn')}</div></div>`;
+  }
+  const goal = goalById(item.goal);
+  const status = { running: tag('Running now', 'good'), yes: tag('You · Needs your yes', 'you'), approved: tag('Approved · starts 2 Jan', 'good'), plan: tag('Tano makes the plan', 'tano') }[item.status];
+  return `<div class="m-card">
+    <div class="m-ask-row"><span class="m-grow"><b class="m-title">${esc(item.name)}</b><span class="m-small m-block">${esc(item.dates)}</span><span class="m-for">${offTag(goalTag(item.goal))}</span></span>${status}</div>
+    <div class="m-row"><div><span class="m-label">Target</span><div>${esc(item.target)}</div></div><div><span class="m-label">Creators</span><div>${esc(item.creators)}</div></div><div><span class="m-label">Adds to goal ${goal.n}</span><div>${esc(item.adds)}</div></div></div>
+    ${item.progress != null ? `<div class="m-bar"><i style="width:${item.progress}%"></i></div>` : ''}
+    <div class="m-ask-row"><span class="m-small">${esc(item.progressText)}</span>${item.status === 'yes' ? `<span class="m-btns"><button type="button" class="m-btn" data-act="approveJan">Approve and start</button><button type="button" class="m-btn" data-quiet data-act="changeInit" data-id="${item.id}">Change</button></span>` : `<button type="button" class="m-btn" data-line data-act="changeInit" data-id="${item.id}">Ask for a change</button>`}</div>
+    ${item.plan ? `<div class="m-ask-row"><span class="m-grow"><span class="m-label">December so far, against the plan</span><span class="m-block">${item.plan}</span></span>${tag(item.onPlan.text, item.onPlan.tone)}</div>` : ''}
+  </div>`;
+}
+
+function renderInitiatives() {
+  const live = S.initiatives.filter(item => item.status !== 'finished');
+  const match = {
+    open: item => item.status !== 'finished',
+    running: item => item.status === 'running',
+    yes: item => item.status === 'yes',
+    finished: item => item.status === 'finished',
+  }[S.initFilter];
+  const chips = [['open', 'All open'], ['running', 'Running now'], ['yes', 'Needs your yes'], ['finished', 'Finished']]
+    .map(([value, label]) => chip(`${label} · ${S.initiatives.filter({ open: i => i.status !== 'finished', running: i => i.status === 'running', yes: i => i.status === 'yes', finished: i => i.status === 'finished' }[value]).length}`, S.initFilter === value, 'initFilter', `data-v="${value}"`)).join('');
+  let groups = '';
+  if (S.initFilter === 'finished') {
+    groups = `<div class="m-card m-quiet"><div class="m-ask-row"><span class="m-grow"><span class="m-label">Past goals</span><b class="m-title m-block">£80,000 revenue in November</b></span>${tag('£83,200 · 104% · Reached', 'good')}</div></div><div class="m-under">${S.initiatives.filter(match).map(initiativeCard).join('')}</div>`;
+  } else {
+    groups = S.goals.map(goal => {
+      const items = S.initiatives.filter(item => item.goal === goal.id && match(item));
+      if (!items.length && S.initFilter !== 'open') return '';
+      const count = liveInitiatives(goal.id).length;
+      const head = `<div class="m-card"${goal.isNew ? ' data-empty' : ''}><div class="m-ask-row"><span class="m-grow"><span class="m-label">Goal ${goal.n}</span><b class="m-title m-block">${esc(goal.title)}</b></span>${tag(goal.plan.text, goal.plan.tone)}</div><div class="m-bar" data-grad><i style="width:${goal.progress}%"></i></div><span class="m-small">${esc(goal.soFar)} · ${count ? `${count} ${count === 1 ? 'initiative works' : 'initiatives work'} for this goal` : 'no initiative yet: Tano proposes one by 11/12'}</span></div>`;
+      return head + (items.length ? `<div class="m-under">${items.map(initiativeCard).join('')}</div>` : '');
+    }).join('');
+    if (S.initFilter !== 'yes') {
+      groups += `<div class="m-card m-quiet"><div class="m-ask-row"><span class="m-grow"><b>Daily work: no end date. </b>Tano finds creators, invites them, sends gifts and pays commission. It helps every goal.<span class="m-for">${offTag('Every goal')}</span></span><span class="m-small">This week: 240 invited · 31 joined</span></div>
+        <div class="m-ask-row"><span class="m-grow"><span class="m-label">December so far, against the plan</span><span class="m-block"><b>19</b> new creators <span class="m-small">of 20</span> · <b>13</b> posts <span class="m-small">of 28</span> · <b>£7,100</b> revenue <span class="m-small">of £10,500</span></span></span>${tag('72% · Behind', 'warn')}</div></div>`;
+    }
+  }
+  const running = live.filter(item => item.status === 'running').length;
+  const waiting = live.filter(item => item.status === 'yes').length;
+  $('#page-initiatives').innerHTML = `
+    <div class="m-ask-row"><div class="m-head m-grow"><h1 class="m-h" id="h-initiatives">Initiatives</h1><p class="m-sub">You have ${S.goals.length} goals. ${running} initiatives run now.${waiting ? ` ${waiting} waits for your yes.` : ''}</p></div><button type="button" class="m-btn" data-line data-act="newTask" data-title="Propose a new initiative: ">+ Ask for an initiative</button></div>
+    <div class="m-tags">${chips}</div>
+    ${groups || '<div class="m-card" data-empty><span class="m-small">No initiative here.</span></div>'}`;
+}
+
+const addDays = (date, days) => { const copy = new Date(date); copy.setDate(copy.getDate() + days); return copy; };
+const dateKey = date => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+const CAL_WEEKS = [0, 1, 2, 3, 4].map(index => addDays(new Date(2026, 10, 30, 12), index * 7));
+const DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const shortDate = date => date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+const longDate = date => date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+const weekday = date => date.toLocaleDateString('en-GB', { weekday: 'long' });
+const keyToDate = key => new Date(`${key}T12:00:00`);
+const daysFromToday = key => Math.round((keyToDate(key) - keyToDate(TODAY_KEY)) / 86400000);
+const nearDay = key => ({ '-1': 'Yesterday', 0: 'Today', 1: 'Tomorrow' })[daysFromToday(key)] || '';
+const CAL_THIS_WEEK = CAL_WEEKS.findIndex(monday => TODAY_KEY >= dateKey(monday) && TODAY_KEY <= dateKey(addDays(monday, 6)));
+
+// The goal that a start date or an end date belongs to.
+function goalOfEvent(text) {
+  const item = S.initiatives.find(initiative => text.startsWith(initiative.name));
+  if (item) return goalTag(item.goal);
+  const match = text.match(/^Goal (\d+)/);
+  return match ? goalTag(`g${match[1]}`) : '';
+}
+
+// One line of the week. A task shows why it matters and the buttons to finish it.
+function weekItem([kind, text]) {
+  const task = kind === 'todo' && S.tasks.find(item => item.todo === text);
+  if (task) return `<li class="todo"><span class="m-grow"><button type="button" class="link" data-act="openTask" data-id="${task.id}">${esc(task.title)}</button><span class="m-small m-block">${esc(task.detail)}</span></span>${taskButtons(task)}</li>`;
+  const side = kind === 'key' ? offTag('Your key date') : kind === 'goal' && goalOfEvent(text) ? offTag(goalOfEvent(text)) : '';
+  return `<li class="${kind}"><span class="m-grow">${esc(text)}</span>${side}</li>`;
+}
+
+function weekDay(date) {
+  const key = dateKey(date);
+  const near = nearDay(key);
+  const items = (S.events[key] || []).map(weekItem).join('') || '<li><span class="m-small">Nothing planned</span></li>';
+  return `<div class="wday"${key === TODAY_KEY ? ' data-today' : ''}${key < TODAY_KEY ? ' data-past' : ''}><h3>${near || weekday(date)}<span class="m-small m-block">${near ? `${weekday(date)} ` : ''}${near ? shortDate(date) : longDate(date)}</span></h3><ul class="wlist">${items}</ul></div>`;
+}
+
+function monthDay(date, week) {
+  const key = dateKey(date);
+  const events = (S.events[key] || []).map(([kind, text]) => `<span class="ev ${kind}">${esc(text)}</span>`).join('');
+  return `<div class="day" data-act="calOpen" data-w="${week}"${key === TODAY_KEY ? ' data-today' : ''}${date.getMonth() !== 11 ? ' data-out' : ''}><button type="button" class="dn" aria-label="${longDate(date)}: open this week">${date.getDate()}${key === TODAY_KEY ? ' · today' : ''}</button>${events}</div>`;
+}
+
+function renderCalendar() {
+  const { view, week } = S.cal;
+  const monday = CAL_WEEKS[week];
+  const sunday = addDays(monday, 6);
+  const week7 = [0, 1, 2, 3, 4, 5, 6];
+  const range = `${monday.getMonth() === sunday.getMonth() ? monday.getDate() : longDate(monday)} to ${longDate(sunday)}`;
+  const name = { '-1': 'Last week', 0: 'This week', 1: 'Next week' }[week - CAL_THIS_WEEK];
+  const heading = view === 'month' ? 'December 2026' : name ? `${name}: ${range}` : range;
+
+  const todoDays = Object.keys(S.events).sort().flatMap(key => S.events[key].filter(([kind]) => kind === 'todo').map(() => key));
+  const first = todoDays[0];
+  const firstDay = first && (nearDay(first).toLowerCase() || weekday(keyToDate(first)));
+  const todoText = !first ? 'Nothing waits for you.' : todoDays.length === 1 ? `You have 1 thing to do, by ${firstDay}.` : `You have ${todoDays.length} things to do this week. The first one is due ${nearDay(first) ? firstDay : `on ${firstDay}`}.`;
+
+  const step = (label, delta, off) => `<button type="button" class="m-btn" data-line data-act="calWeek" data-d="${delta}" ${off ? 'disabled' : ''}>${label}</button>`;
+  const steps = view === 'month' ? '' : `${step('‹ Week before', -1, week === 0)}${week === CAL_THIS_WEEK ? '' : step('Back to this week', CAL_THIS_WEEK - week)}${step('Week after ›', 1, week === CAL_WEEKS.length - 1)}`;
+  const grid = view === 'week'
+    ? `<div class="week">${week7.map(index => weekDay(addDays(monday, index))).join('')}</div>`
+    : `<div class="m-tags"><span class="ev todo">You must do this</span><span class="ev key">Your key date</span><span class="ev goal">A goal or an initiative starts or ends</span><span class="m-small">Press a day to read its week.</span></div>
+      <div class="month-wrap"><div class="month" role="group" aria-label="December 2026">${DOW.map(day => `<span class="dow">${day}</span>`).join('')}${CAL_WEEKS.flatMap((start, index) => week7.map(day => monthDay(addDays(start, day), index))).join('')}</div></div>`;
+
+  // Only the dates that the weeks and the month cannot show.
+  const lastDay = addDays(CAL_WEEKS[CAL_WEEKS.length - 1], 6);
+  const later = Object.keys(S.events).sort().filter(key => key > dateKey(lastDay)).flatMap(key => S.events[key].filter(([kind]) => kind === 'goal' || kind === 'key').map(([kind, text]) => ({ key, kind, text })));
+  const laterRow = ({ key, kind, text }) => `<div class="m-item"><span class="when"><b>${shortDate(keyToDate(key))}</b> <span class="m-small">in ${plural(daysFromToday(key), 'day')}</span></span><span class="m-grow">${esc(text)}</span>${kind === 'key' ? offTag('Your key date') : goalOfEvent(text) ? offTag(goalOfEvent(text)) : ''}</div>`;
+
+  $('#page-calendar').innerHTML = `
+    <div class="m-ask-row"><div class="m-head m-grow"><h1 class="m-h" id="h-calendar">Calendar</h1><p class="m-sub">Today is ${weekday(keyToDate(TODAY_KEY))} ${longDate(keyToDate(TODAY_KEY))}. ${todoText}</p></div><button type="button" class="m-btn" data-line data-act="addDate">+ Add a key date</button></div>
+    <div class="m-ask-row"><h2 class="m-title" style="margin:0;font-size:18px">${heading}</h2><span class="m-btns" style="align-items:center">${steps}${chip('Week', view === 'week', 'calView', 'data-v="week"')}${chip('Month', view === 'month', 'calView', 'data-v="month"')}</span></div>
+    ${grid}
+    ${later.length ? `<div class="m-card"><div class="m-title">After ${longDate(lastDay)}</div><div class="m-list">${later.map(laterRow).join('')}</div></div>` : ''}`;
+}
+
+// What the brand agreed to, next to the numbers of today.
+function agreedTable(rows) {
+  return `<table class="agreed"><thead><tr><td></td><th scope="col">Agreed<span class="m-block">for December</span></th><th scope="col">Now<span class="m-block">9 December</span></th><td></td></tr></thead><tbody>${rows.map(([name, agreed, now, share, state]) => `<tr><th scope="row">${name}</th><td>${agreed}</td><td><b>${now}</b> <span class="m-small">${share}</span></td><td>${state}</td></tr>`).join('')}</tbody></table>`;
+}
+
+function renderForecast() {
+  const extra = S.goals.filter(goal => goal.isNew).map(goal => `<div class="m-card" data-empty><div class="m-ask-row"><span class="m-label">Forecast for goal ${goal.n}</span>${tag('Tano makes it by 11/12', 'tano')}</div><div class="m-title">${esc(goal.title)}</div><span class="m-small">Tano makes the forecast inside your limits. When you agree to it, it is the plan of this goal.</span></div>`).join('');
+  $('#page-forecast').innerHTML = `
+    <div class="m-ask-row"><div class="m-head m-grow"><h1 class="m-h" id="h-forecast">Forecast</h1><p class="m-sub">You have one forecast for each goal. ${S.g2Confirmed ? 'You agreed to every forecast.' : 'For goal 2, January to March 2027 waits for your yes.'}</p></div>${S.g2Confirmed ? '' : tag('You · Needs your yes', 'you')}</div>
+    <div class="m-row m-row-wide">
+      <div class="m-card m-full"><div class="m-title">Your limits · for every goal · Tano never goes over them</div>
+        <div class="m-list">${S.limits.map(limit => `<div class="m-item"><span>${limit.name}</span><b>${esc(limit.value)}</b></div>`).join('')}</div>
+        <span><button type="button" class="m-btn" data-line data-act="changeLimits">Change a limit</button></span>
+      </div>
+      <div class="m-card"><div class="m-ask-row"><span class="m-label">Forecast for goal 1</span>${tag('Agreed on 28/11', 'good')}</div><div class="m-title">£100,000 revenue in December</div>
+        ${agreedTable([
+          ['Revenue', '£100,000', '£27,300', '27%', tag('Behind', 'warn')],
+          ['Orders', '3,000', '840', '28%', tag('Close')],
+          ['Posts', '310', '74', '24%', tag('Behind', 'warn')],
+          ['Gifts', '100', '34', '34%', tag('Ahead', 'good')],
+        ])}
+        <span class="m-small">Today is day 9 of 31: 29% of December is over.</span>
+        <div class="m-card m-quiet"><span class="m-label">If it continues like this</span><span><b>£92,000 revenue on 31 Dec. </b>That is £8,000 under what you agreed. This is an estimate, not a promise.</span></div>
+        <span class="m-btns"><button type="button" class="m-btn" data-quiet data-act="newTask" data-title="Change the forecast for goal 1: " data-goal="g1" data-init="No initiative">Ask for a change</button></span>
+      </div>
+      <div class="m-card"><div class="m-ask-row"><span class="m-label">Forecast for goal 2</span></div><div class="m-title">300 active creators by 31 March</div>
+        <div class="m-ask-row"><span class="m-label">December</span>${tag('Agreed on 28/11', 'good')}</div>
+        ${agreedTable([
+          ['New creators', '60', '42', '70%', tag('Ahead', 'good')],
+          ['Active creators', '232', '214', '92%', tag('18 to go')],
+        ])}
+        <div class="m-ask-row"><span class="m-label">January to March</span>${S.g2Confirmed ? tag(`Agreed on ${TODAY}`, 'good') : tag('Not agreed yet', 'you')}</div>
+        <div class="m-list">
+          <div class="m-item"><span class="m-grow"><b>January</b></span><span>120 gifts · 80 new creators · 262 active</span></div>
+          <div class="m-item"><span class="m-grow"><b>February</b></span><span>135 gifts · 45 new creators · 282 active</span></div>
+          <div class="m-item"><span class="m-grow"><b>March</b></span><span>150 gifts · 40 new creators · 300 active</span></div>
+        </div>
+        <span class="m-small">"Active" means active creators at the end of the month. Some creators stop each month. Stock that you need: 405 gifts. The numbers are an estimate, not a promise. This forecast needs the January reset.</span>
+        <span class="m-btns">${S.g2Confirmed ? '' : '<button type="button" class="m-btn" data-act="confirmG2">Agree to this forecast</button>'}<button type="button" class="m-btn" data-quiet data-act="newTask" data-title="Change the forecast for goal 2: " data-goal="g2" data-init="No initiative">Ask for a change</button></span>
+      </div>
+      ${extra}
+    </div>
+    <span class="m-small">"Ask for a change" opens a new task.</span>`;
+}
+
+const WEEK_NEXT = { Monday: 'Mon 14 Dec', Tuesday: 'Tue 15 Dec', Wednesday: 'Wed 16 Dec', Thursday: 'Thu 10 Dec', Friday: 'Fri 11 Dec' };
+const MONTH_NEXT = { 'Day 1': 'Fri 1 Jan', 'Day 15': 'Tue 15 Dec', 'Last day': 'Thu 31 Dec' };
+const whenText = report => report.freq === 'week' ? `Each ${report.day} at ${report.time}` : `${report.day} of each month at ${report.time}`;
+const nextText = report => report.on ? `Next: ${(report.freq === 'week' ? WEEK_NEXT : MONTH_NEXT)[report.day]}` : 'Off · nothing goes out';
+function dayOptions(freq, selected) {
+  const days = freq === 'week' ? Object.keys(WEEK_NEXT) : Object.keys(MONTH_NEXT);
+  return days.map(day => `<option ${day === selected ? 'selected' : ''}>${day}</option>`).join('');
+}
+
+// A report comes from a prompt that the brand writes, or from a skill that Tano made.
+const REPORT_SKILLS = [
+  { id: 'weekly', name: 'Weekly results', text: 'The numbers, the goals and what Tano did.' },
+  { id: 'goals', name: 'Goal check', text: 'How far each goal is, and what is behind the plan.' },
+  { id: 'best', name: 'Best posts', text: 'The posts that brought the most sales, and why they worked.' },
+  { id: 'lessons', name: 'What we learned', text: 'What worked, what did not, and what to do next.' },
+];
+const skillById = id => REPORT_SKILLS.find(skill => skill.id === id);
+document.addEventListener('change', event => {
+  if (event.target.name === 'from') {
+    ['prompt', 'skill'].forEach(from => {
+      const off = from !== event.target.value;
+      $(`#from-${from}`).hidden = off;
+      event.target.form.elements[from].disabled = off;
+    });
+  }
+  if (event.target.name === 'skill') $('#skill-text').textContent = skillById(event.target.value).text;
+});
+
+function reportDialog(id) {
+  const report = id ? S.recurring.find(item => item.id === id) : { name: '', from: 'prompt', skill: 'weekly', prompt: '', freq: 'week', day: 'Monday', time: '09:00', where: ['Email'], to: 'Priya', on: true };
+  const box = (name, value, list, type = 'checkbox') => `<label class="m-tag chk" data-off><input type="${type}" name="${name}" value="${value}" ${list.includes(value) ? 'checked' : ''} />${value}</label>`;
+  openDialog({
+    title: id ? report.name : 'New recurring report',
+    body: `<p>A recurring report goes out again and again, with no work from you. It has no creator names.</p>
+      <label class="field"><span>Name</span><input name="name" required value="${esc(report.name)}" placeholder="For example: Weekly report for the sales team" /></label>
+      <fieldset class="picks"><legend>1. What makes the report?</legend>${[['prompt', 'A prompt', 'You write what you want, in your own words.'], ['skill', 'A skill', 'A ready report that Tano made. You choose one.']].map(([value, name, text]) => `<label class="pick"><input type="radio" name="from" value="${value}" ${report.from === value ? 'checked' : ''} /><b>${name}</b><span class="m-small">${text}</span></label>`).join('')}</fieldset>
+      <label class="field" id="from-prompt" ${report.from === 'prompt' ? '' : 'hidden'}><span>Your prompt</span><textarea name="prompt" required ${report.from === 'prompt' ? '' : 'disabled'} placeholder="For example: show the revenue and the five best posts of the week, and say what we should do next">${esc(report.prompt)}</textarea></label>
+      <label class="field" id="from-skill" ${report.from === 'skill' ? '' : 'hidden'}><span>Which skill?</span><select name="skill" ${report.from === 'skill' ? '' : 'disabled'}>${REPORT_SKILLS.map(skill => `<option value="${skill.id}" ${skill.id === report.skill ? 'selected' : ''}>${skill.name}</option>`).join('')}</select><span class="m-small" id="skill-text">${skillById(report.skill).text}</span></label>
+      <div class="field"><span>2. When</span><div class="m-tags">${box('freq', 'Each week', [report.freq === 'week' ? 'Each week' : 'Each month'], 'radio').replace('value="Each week"', 'value="week"')}${box('freq', 'Each month', [report.freq === 'week' ? 'Each week' : 'Each month'], 'radio').replace('value="Each month"', 'value="month"')}</div>
+        <div class="m-row"><label class="field"><span class="m-small">Day</span><select name="day">${dayOptions(report.freq, report.day)}</select></label><label class="field"><span class="m-small">Time</span><input name="time" type="time" value="${report.time}" /></label></div></div>
+      <div class="field"><span>3. Where</span><div class="m-tags">${['Email', 'Slack', 'Teams'].map(value => box('where', value, report.where)).join('')}</div></div>
+      <label class="field"><span>4. To</span><input name="to" required value="${esc(report.to)}" placeholder="Names, email addresses or a Slack channel" /></label>`,
+    extra: id ? `<button type="button" class="m-btn" data-quiet data-act="switchReport" data-id="${id}">${report.on ? 'Switch off' : 'Switch on'}</button><button type="button" class="m-btn" data-line data-act="sendReport" data-id="${id}">Send now</button>` : '',
+    onSubmit: form => {
+      const values = {
+        name: form.get('name').trim(), from: form.get('from'), prompt: (form.get('prompt') ?? report.prompt).trim(), skill: form.get('skill') ?? report.skill, freq: form.get('freq') || 'week', day: form.get('day'),
+        time: form.get('time') || '09:00', where: form.getAll('where'), to: form.get('to').trim(),
+      };
+      if (values.from === 'prompt' && !values.prompt) { toast('Write your prompt.'); return false; }
+      if (!values.where.length) { toast('Choose at least one item in "Where".'); return false; }
+      if (id) Object.assign(report, values);
+      else S.recurring.push({ id: `rr${S.nextId++}`, by: 'Priya', on: true, ...values });
+      toast(`Saved. ${whenText(values)}.`);
+    },
+  });
+}
+
+function renderReports() {
+  const rows = S.recurring.map(report => `<tr class="clickable" tabindex="0" style="cursor:pointer" data-act="editReport" data-id="${report.id}"><td><b>${esc(report.name)}</b><span class="m-small m-block">Set up by ${esc(report.by)}</span></td><td>${report.from === 'skill' ? `${tag('Skill')} <b>${skillById(report.skill).name}</b>` : tag('Prompt')}<span class="m-small m-block made">${report.from === 'skill' ? skillById(report.skill).text : esc(report.prompt)}</span></td><td>${esc(whenText(report))}<span class="m-small m-block">${nextText(report)}</span></td><td>${esc(report.where.join(', '))}</td><td>${esc(report.to)}</td><td>${report.on ? tag('On', 'good') : tag('Off')}</td></tr>`).join('');
+  $('#page-reports').innerHTML = `
+    <div class="m-ask-row"><div class="m-head m-grow"><h1 class="m-h" id="h-reports">Reports</h1><p class="m-sub">Write a prompt or choose a skill. Tano makes the report and sends it for you.</p></div><button type="button" class="m-btn" data-act="newReport">+ New recurring report</button></div>
+    <div class="m-card">
+      <div class="m-ask-row"><span class="m-grow"><b class="m-title">Recurring reports · ${S.recurring.length}</b><span class="m-small m-block">A recurring report goes out again and again, with no work from you. A press on a row opens it: you change the prompt or the skill, when it goes, where and to whom.</span></span></div>
+      <div class="wrap"><table><thead><tr><th scope="col">Report</th><th scope="col">Made by</th><th scope="col">When</th><th scope="col">Where</th><th scope="col">To</th><th scope="col">State</th></tr></thead><tbody>${rows}</tbody></table></div>
+    </div>`;
+}
+
+function postCard(post) {
+  let action = '';
+  if (post.state === 'rights' || post.state === 'renew') action = tag(post.state === 'renew' ? 'Renewal asked · Tano writes to the creator' : 'Asked · Tano writes to the creator', 'tano');
+  else if (post.state === 'fix') action = tag('Fix asked · Tano writes to the creator', 'tano');
+  else if (post.fix) action = `<button type="button" class="m-btn" data-line data-act="askFix" data-id="${post.id}">Ask for a fix</button>`;
+  else if (!post.rights) action = `<button type="button" class="m-btn" data-line data-act="getRights" data-id="${post.id}">Get ad rights · £150</button>`;
+  else if (post.soon) action = `<button type="button" class="m-btn" data-line data-act="getRights" data-id="${post.id}">Renew</button>`;
+  return `<div class="m-post"><div class="m-tile" style="background:${post.color}"><span class="m-format">${post.format}</span><span>${esc(post.text)}</span></div><b>${post.who}</b><span class="m-small">${post.views} views (estimate) · <b style="color:var(--ink)">£${post.sales.toLocaleString('en-GB')}</b></span><span>${post.fix ? tag(`Fix: ${post.fix}`, 'bad') : tag('Correct', 'good')}</span>${post.rights ? `<span>${tag(post.rights, post.soon ? 'warn' : '')}</span>` : ''}<span>${action}</span></div>`;
+}
+
+const CONTENT_FILTERS = [['sales', 'Most sales', () => true], ['ads', 'Good for ads', post => !post.fix && !post.rights], ['soon', 'Rights end soon', post => post.soon], ['fix', 'Needs a fix', post => post.fix]];
+// Each word of the search must be in the creator, the text, the format or the platform of the post.
+function postMatches(post) {
+  const platform = post.format === 'Reel' || post.format === 'Story' ? 'Instagram' : post.format;
+  const text = `${post.who} ${post.text} ${post.format} ${platform}`.toLowerCase();
+  return S.contentSearch.toLowerCase().split(/\s+/).every(word => text.includes(word));
+}
+function contentResults() {
+  const [, label, inFilter] = CONTENT_FILTERS.find(([value]) => value === S.contentFilter);
+  const shown = S.posts.filter(post => inFilter(post) && postMatches(post)).sort((a, b) => b.sales - a.sales);
+  const search = S.contentSearch.trim();
+  if (shown.length) return `${search ? `<span class="m-small">${shown.length} ${shown.length === 1 ? 'post' : 'posts'} for "${esc(search)}"</span>` : ''}<div class="m-grid">${shown.map(postCard).join('')}</div>`;
+  const elsewhere = S.contentFilter !== 'sales' && S.posts.some(postMatches);
+  return `<div class="m-card" data-empty><div class="m-ask-row"><span class="m-small">No post${search ? ` for "${esc(search)}"` : ''}${S.contentFilter === 'sales' ? '' : ` in "${label}"`}.</span>${search && elsewhere ? '<button type="button" class="m-btn" data-line data-act="searchAllPosts">Search all posts</button>' : ''}</div></div>`;
+}
+// Only the results are drawn again, so the search field keeps its focus.
+document.addEventListener('input', event => {
+  if (event.target.id !== 'content-search') return;
+  S.contentSearch = event.target.value;
+  $('#content-results').innerHTML = contentResults();
+});
+
+function renderContent() {
+  $('#page-content').innerHTML = `
+    <div class="m-head"><h1 class="m-h" id="h-content">Content</h1><p class="m-sub">1,318 posts by your creators. You can run 46 of them as ads.</p></div>
+    <div class="m-card"><div class="m-title">Posts by platform</div>
+      <div class="m-split"><i style="flex:61 1 0;background:#46b7d1"></i><i style="flex:31 1 0;background:#cc6add"></i><i style="flex:6 1 0;background:#fb751f"></i><i style="flex:2 1 0;background:#8d897e"></i></div>
+      <div class="m-tags"><span class="m-legend"><i class="m-dot" style="background:#46b7d1"></i>Instagram 804 · 61%</span><span class="m-legend"><i class="m-dot" style="background:#cc6add"></i>TikTok 409 · 31%</span><span class="m-legend"><i class="m-dot" style="background:#fb751f"></i>YouTube 79 · 6%</span><span class="m-legend"><i class="m-dot" style="background:#8d897e"></i>Facebook 26 · 2%</span></div>
+    </div>
+    <div class="m-ask-row"><div class="m-tags">${CONTENT_FILTERS.map(([value, label]) => chip(label, S.contentFilter === value, 'contentFilter', `data-v="${value}"`)).join('')}</div><input type="search" class="m-search" id="content-search" value="${esc(S.contentSearch)}" placeholder="Search a creator, a word or a platform" aria-label="Search the posts" autocomplete="off" /></div>
+    <div class="m-col" id="content-results" aria-live="polite">${contentResults()}</div>
+    <span class="m-small">Views are an estimate. Sales are orders with the creator's code or link. Updated today at 09:00.</span>`;
+}
+
+function renderBrand() {
+  $('#page-brand').innerHTML = `
+    <div class="m-head"><h1 class="m-h" id="h-brand">Brand</h1><p class="m-sub">Give Tano your documents. Tano finds your personas, your initiatives and your creators in them.</p></div>
+    <div class="m-side">${docsCard()}${namedCard()}</div>
+    ${personaCard()}
+    ${foundCard()}`;
+}
+
+function renderOnboarding() {
+  const steps = [
+    ['done', 'Your brand', 'Tano drafts it from your Instagram. You correct it.', 'You · done', 'you'],
+    ['done', 'Your goals and your limits', 'What you want to reach. Then commission, fees and gifts.', 'You · done', 'you'],
+    ['done', 'Connect your sales', 'Your store and the link tracking.', 'You · done', 'you'],
+    ['done', 'Set up the invitations, the gifts and the codes', '', 'Tano · done', 'tano'],
+    [S.launched ? 'done' : 'next', 'Check the plan for week one and go live', 'No creator hears from Tano before you press Launch.', S.launched ? 'You · done' : 'You · next', 'you'],
+    [S.launched ? 'next' : '', 'Send the first invitations', S.launched ? 'Tano sends them today.' : '', 'Tano', 'tano'],
+    ['', 'First post from a creator', '', 'Creators', ''],
+  ];
+  const done = steps.filter(([state]) => state === 'done').length;
+  $('#page-onboarding').innerHTML = `
+    <div class="m-head"><h1 class="m-h" id="h-onboarding">Welcome to Tano, Priya</h1><p class="m-sub">${done} of 7 steps are done. ${S.launched ? 'You launched. The next step is for Tano: the first invitations.' : 'The next step is yours: check the plan for week one.'}</p></div>
+    <div class="m-bar" data-grad><i style="width:${Math.round(done / 7 * 100)}%"></i></div>
+    <div class="m-row">
+      <div class="m-card"><div class="m-list">${steps.map(([state, title, text, who, tone], index) => `<div class="m-item"><span class="m-circle" ${state === 'done' ? 'data-done' : state === 'next' ? 'data-next' : ''}>${state === 'done' ? '✓' : index + 1}</span><span class="m-grow">${state ? `<b>${title}</b>` : title}${text ? `<span class="m-small m-block">${text}</span>` : ''}</span>${tag(who, tone)}${index === 4 && !S.launched ? '<button type="button" class="m-btn" data-act="launch">Launch</button>' : ''}</div>`).join('')}</div></div>
+      <div class="m-col">
+        <div class="m-card"><div class="m-title">The plan for week one</div>
+          <div class="m-list">
+            <div class="m-item"><span class="m-small">Day 1</span><span class="m-grow">Tano finds 300 creators who fit your brand.</span></div>
+            <div class="m-item"><span class="m-small">Day 1 to 3</span><span class="m-grow">Tano invites the best 120.</span></div>
+            <div class="m-item"><span class="m-small">Day 3 to 7</span><span class="m-grow">Tano sends a gift to each creator who says yes.</span></div>
+            <div class="m-item"><span class="m-small">Day 7</span><span class="m-grow">You get the first weekly report.</span></div>
+          </div>
+        </div>
+        <div class="m-card m-quiet"><span><b>After the launch </b>Home shows each step of the first week: found, invited, said yes, gifts sent, posts, first sale. The first sales usually come in week two.</span>${S.launched ? '<span><button type="button" class="m-btn" data-act="toggleOnboarding">Open Home</button></span>' : ''}</div>
+      </div>
+    </div>`;
+}
+
+function currentPage() {
+  const page = location.hash.slice(1);
+  return page === 'onboarding' || PAGES.includes(page) ? page : 'home';
+}
+
+function renderAll() {
+  renderNav();
+  renderHome();
+  renderTasks();
+  renderInitiatives();
+  renderCalendar();
+  renderForecast();
+  renderReports();
+  renderContent();
+  renderBrand();
+  renderOnboarding();
+}
+
+function route() {
+  const page = currentPage();
+  S.onboarding = page === 'onboarding';
+  document.querySelectorAll('.page').forEach(section => { section.hidden = section.id !== `page-${page}`; });
+  document.title = `${page === 'onboarding' ? 'Onboarding' : PAGE_NAMES[page]} · Tano · Brand experience prototype`;
+  renderNav();
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener('hashchange', route);
+renderAll();
+route();
+</script>
+</body>
+</html>
