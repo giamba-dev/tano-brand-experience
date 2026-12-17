@@ -113,6 +113,11 @@
   .m-mini .m-search { flex: none; width: 100%; }
   .m-item.clickable { cursor: pointer; }
   .m-item.clickable:hover .m-grow { text-decoration: underline; text-underline-offset: 3px; }
+  .has-tip { position: relative; }
+  .info { width: 18px; height: 18px; margin-left: 2px; padding: 0; border: 1px solid var(--ink-3); border-radius: 50%; background: none; color: var(--ink-3); font-size: 11px; font-weight: 600; line-height: 1; cursor: help; }
+  .info:hover, .info:focus-visible { border-color: var(--ink); color: var(--ink); }
+  .tip { position: absolute; left: 0; bottom: calc(100% - 4px); z-index: 10; width: 320px; max-width: 100%; padding: 10px 12px; border-radius: 10px; background: var(--ink); color: var(--paper); font-size: 12px; line-height: 1.45; visibility: hidden; opacity: 0; transition: opacity 0.15s; pointer-events: none; }
+  .info:hover + .tip, .info:focus + .tip { visibility: visible; opacity: 1; }
   .m-num { flex: 0 0 48px; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
   .m-r { text-align: right; font-variant-numeric: tabular-nums; }
   .agreed { min-width: 0; font-variant-numeric: tabular-nums; }
@@ -273,9 +278,9 @@ const PAGE_NAMES = { home: 'Home', tasks: 'Tasks', initiatives: 'Initiatives', c
 const S = {
   goals: [
     { id: 'g1', n: 1, short: 'revenue', title: '£100,000 revenue in December', progress: 27, plan: { text: '92% of the plan · Behind', tone: 'warn' }, soFar: '£27,300 so far · 27% · 22 days left',
-      daily: { value: '£7,100', text: 'Behind', tone: 'warn' }, note: 'Goal 1 is at 92% of the plan by today, because the daily work is behind the plan. The plan is the forecast for goal 1.' },
+      daily: { value: '£7,100', text: 'Behind', tone: 'warn', info: 'What Tano does all the time: it finds creators, invites them, sends gifts and pays commission. £7,100 revenue so far, of £10,500 planned by today.' }, note: 'Goal 1 is at 92% of the plan by today, because the daily work is behind the plan. The plan is the forecast for goal 1.' },
     { id: 'g2', n: 2, short: 'active creators', title: '300 active creators by 31 March', progress: 71, plan: { text: '105% of the plan · Ahead', tone: 'good' }, soFar: '214 so far · 71% · 112 days left',
-      daily: { value: '19 new', text: 'Close', tone: '' }, note: '42 new creators in December, of 40 planned by today. 23 of them come from the initiatives of goal 1.' },
+      daily: { value: '19 new', text: 'Close', tone: '', info: 'What Tano does all the time: it finds creators, invites them, sends gifts and pays commission. 19 new creators so far, of 20 planned by today.' }, note: '42 new creators in December, of 40 planned by today. 23 of them come from the initiatives of goal 1.' },
   ],
   initiatives: [
     { id: 'xmas', goal: 'g1', name: 'Christmas gift set', dates: '1 Dec to 31 Dec · day 9 of 31', status: 'running', target: 'Sell 600 gift sets through creators', creators: 'Instagram and TikTok, 5,000 to 150,000 followers', adds: '£12,900 of the £27,300 so far',
@@ -1000,7 +1005,7 @@ function goalCardHome(goal) {
     const sub = item.id === 'jan' ? ' <span class="m-small">starts 2 Jan · target: 80 new creators</span>' : item.status === 'plan' ? ` <span class="m-small">starts ${item.starts}</span>` : '';
     return `<div class="m-item m-nowrap clickable" tabindex="0" role="link" data-act="go" data-page="initiatives"><span class="m-grow">${esc(item.name)}${sub}</span>${right}</div>`;
   }).join('');
-  const daily = goal.daily ? `<div class="m-item m-nowrap"><span class="m-grow">Daily work <span class="m-small">no end date</span></span><b>${goal.daily.value}</b><span class="m-tag m-state"${goal.daily.tone ? ` data-${goal.daily.tone}` : ''}>${goal.daily.text}</span></div>` : '';
+  const daily = goal.daily ? `<div class="m-item m-nowrap has-tip"><span class="m-grow">Daily work <span class="m-small">no end date</span> <button type="button" class="info" aria-label="What is daily work?" aria-describedby="tip-${goal.id}">i</button><span class="tip" role="tooltip" id="tip-${goal.id}">${esc(goal.daily.info)}</span></span><b>${goal.daily.value}</b><span class="m-tag m-state"${goal.daily.tone ? ` data-${goal.daily.tone}` : ''}>${goal.daily.text}</span></div>` : '';
   const list = rows || daily ? `<span class="m-label">Initiatives for this goal</span><div class="m-list">${rows}${daily}</div>` : '<span class="m-small">No initiative yet.</span>';
   return `<div class="m-card"${goal.isNew ? ' data-empty' : ''}>
     <div class="m-ask-row"><span class="m-label">Goal ${goal.n}</span>${tag(goal.plan.text, goal.plan.tone)}</div>
